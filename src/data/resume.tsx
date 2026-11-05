@@ -285,33 +285,6 @@ export const DATA = {
         "https://iac6kgxxs9.ufs.sh/f/ESSBJHp77CZBgi65wFUM1XLGkTonNrzOgAaHYpw5QS6yPceK",
     },
     {
-      title: "ZemaFidelat",
-      href: "https://zemafidelat.com",
-      dates: "2026 - Present",
-      active: true,
-      description:
-        "Architected a full-stack language learning platform that helps users master the Geez (Ethiopic) script through interactive lessons, letter tracing, spaced-repetition flashcards, daily challenges, and gamification. Built with an offline-first architecture, featuring cloud sync, multi-profile support, and real-time progress tracking.",
-      technologies: [
-        "React Native",
-        "Expo",
-        "Typescript",
-        "Next.js",
-        "Payload CMS",
-        "MongoDB",
-        "SQLite",
-        "TailwindCSS",
-        "React Native Skia",
-      ],
-      links: [
-        {
-          type: "Website",
-          href: "https://zemafidelat.com",
-          icon: <Icons.globe className="size-3" />,
-        },
-      ],
-      video:"https://iac6kgxxs9.ufs.sh/f/ESSBJHp77CZBBkWsecn5PnZ6rTA8u9FibYcewOlpzGHKCVmQ"
-    },
-    {
       title: "Gastro Genius Challenge",
       href: "https://gastrogeniuschallenge.com",
       dates: "April 2025 - Present",
