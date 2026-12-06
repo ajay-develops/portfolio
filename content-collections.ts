@@ -6,7 +6,7 @@ import { remarkCodeMeta } from "./src/lib/remark-code-meta";
 
 const posts = defineCollection({
     name: "posts",
-    directory: "content",
+    directory: "content/blog",
     include: "**/*.mdx",
     schema: z.object({
         title: z.string(),
@@ -15,6 +15,8 @@ const posts = defineCollection({
         author: z.string().optional(),
         summary: z.string(),
         image: z.string().optional(),
+        /** Drafts are built but hidden from the blog index, sitemap and static routes. */
+        draft: z.boolean().optional(),
         content: z.string(),
     }),
     transform: async (document, context) => {
@@ -28,7 +30,37 @@ const posts = defineCollection({
     },
 });
 
-export default defineConfig({
-    collections: [posts],
+const caseStudies = defineCollection({
+    name: "caseStudies",
+    directory: "content/work",
+    include: "**/*.mdx",
+    schema: z.object({
+        title: z.string(),
+        client: z.string(),
+        summary: z.string(),
+        publishedAt: z.string(),
+        role: z.string(),
+        stack: z.array(z.string()),
+        results: z.array(z.string()),
+        liveUrl: z.string().optional(),
+        image: z.string().optional(),
+        video: z.string().optional(),
+        /** Lower numbers are listed first on /work. */
+        order: z.number().default(100),
+        content: z.string(),
+    }),
+    transform: async (document, context) => {
+        const mdx = await compileMDX(context, document, {
+            remarkPlugins: [remarkGfm, remarkCodeMeta],
+        });
+        return {
+            ...document,
+            slug: document._meta.path.replace(/\.mdx$/, ""),
+            mdx,
+        };
+    },
 });
 
+export default defineConfig({
+    collections: [posts, caseStudies],
+});

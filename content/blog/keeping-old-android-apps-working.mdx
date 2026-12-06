@@ -1,0 +1,40 @@
+---
+title: "Changing your API without breaking apps already on people's phones"
+publishedAt: "2026-12-07"
+summary: "How I kept already-published Android APKs working on Barbo while the API changed underneath them, using versioned legacy route aliases."
+draft: true
+---
+
+{/* TODO(Ajay): draft for you to edit. Swap the simplified example for real (non-secret) route names if you like, and add how many old versions you were supporting. */}
+
+On the web, you deploy and every user gets the new version on their next page load. Mobile apps don't work like that. On [Barbo](https://barbo.in), a salon booking platform, plenty of people keep using whatever APK they installed months ago. Any API change that breaks an old app version breaks it for real customers, and you can't push a fix to them.
+
+## The approach: versioned legacy route aliases
+
+When the API needed to change, I didn't edit the routes old apps were calling. Instead:
+
+1. The new behaviour went in under the new route shape that new app versions use.
+2. The old paths stayed alive as **versioned aliases**: thin routes that accept the old request shape, translate it, and call the same underlying logic.
+
+A simplified example of the idea in Express:
+
+```ts
+// New route used by current app versions
+router.post("/v2/bookings", createBooking);
+
+// Legacy alias: older APKs still call this path with the old payload
+router.post("/bookings/create", (req, res, next) => {
+  req.body = fromLegacyBookingPayload(req.body);
+  return createBooking(req, res, next);
+});
+```
+
+The business logic lives in one place; only the edges adapt to old clients.
+
+## A related problem: identity in legacy data
+
+The same codebase had another kind of legacy: user identity stored under more than nine inconsistent field names across records. Rather than migrating everything in one risky step, I unified the lookups so every part of the system resolves the same person whichever field a record uses. Old data keeps working, and new code has one way to ask "who is this?"
+
+## Takeaway
+
+If you ship a mobile app, treat your API like a public contract. Add new shapes, keep old ones as thin adapters, and remove them deliberately once the old versions are no longer used.

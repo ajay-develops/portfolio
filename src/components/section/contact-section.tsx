@@ -2,6 +2,7 @@ import Link from "next/link";
 import { MailIcon, PhoneIcon } from "lucide-react";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 import { DATA } from "@/data/resume";
+import { CtaButtons } from "@/components/cta-buttons";
 
 export default function ContactSection() {
   return (
@@ -22,20 +23,13 @@ export default function ContactSection() {
       </div>
       <div className="relative flex flex-col items-center gap-4 text-center">
         <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
-          Get in Touch
+          Have a project in mind?
         </h2>
         <p className="mx-auto max-w-lg text-muted-foreground text-balance">
-          Want to chat? Just shoot me a dm{" "}
-          <Link
-            href={DATA.contact.social.LinkedIn.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-blue-500 hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
-          >
-            with a direct question on linkedin
-          </Link>{" "}
-          and I&apos;ll respond whenever I can. I will ignore all soliciting.
+          Tell me what you&apos;re building. Book a free 30-minute call or send a
+          message, and I&apos;ll get back to you within one working day.
         </p>
+        <CtaButtons location="contact" className="justify-center" />
         <div className="mt-2 flex flex-col sm:flex-row items-center gap-3 sm:gap-6">
           <Link
             href={`mailto:${DATA.contact.email}`}
@@ -49,7 +43,7 @@ export default function ContactSection() {
             className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
           >
             <PhoneIcon className="size-4" />
-            {DATA.contact.tel}
+            {DATA.contact.tel.replace(/^\+91/, "+91 ")}
           </Link>
         </div>
       </div>

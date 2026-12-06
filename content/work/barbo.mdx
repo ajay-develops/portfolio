@@ -1,0 +1,32 @@
+---
+title: "Barbo: salon discovery and booking for India"
+client: "Barbo"
+summary: "A salon discovery and booking platform on web and Android, live at barbo.in and serving real salons and customers in 12 Indian languages."
+publishedAt: "2025-08-01"
+role: "Full-stack developer: backend, web app and Android app"
+stack: ["Node.js", "Express", "MongoDB", "React", "React Native", "Expo", "Razorpay"]
+results:
+  - "Live at barbo.in with real salons and customers"
+  - "Available in 12 Indian languages"
+  - "Subscription revenue through a ₹199 / ₹499 / ₹999 paywall"
+liveUrl: "https://barbo.in"
+order: 1
+---
+
+{/* TODO(Ajay): check "The problem" wording, then add a screenshot or screen recording with <MediaContainer src="..." /> and any real numbers (salons onboarded, bookings, revenue). */}
+
+## The problem
+
+Barbo lets customers discover local salons and book them, and gives salon owners a dashboard to run those bookings. It had to work for customers and salon owners across India, in their own language, on web and Android.
+
+## What I built
+
+- **Passwordless login around the phone number.** Customers and salon owners sign in with an OTP sent to their mobile number, and the same number can act as both a customer and a salon owner, with no second account needed.
+- **One identity across messy legacy data.** Existing records stored the user's identity under more than nine inconsistent field names. I unified the lookups so every part of the system finds the same person, whichever field the record used.
+- **A subscription paywall for salons.** Three tiers (₹199, ₹499 and ₹999) on Razorpay gate access to the dashboard and to bookings.
+- **Marketing attribution.** Every signup records whether it came from Instagram, WhatsApp, Google or Facebook, so the team knows which channel brings salons in.
+- **Old app versions keep working.** Android users don't all update, so when the API changed I added versioned legacy route aliases. APKs already in people's hands kept working while new versions used the new API.
+
+## The result
+
+Barbo is live at [barbo.in](https://barbo.in), serving real salons and customers in 12 Indian languages.

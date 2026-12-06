@@ -1,4 +1,4 @@
-import { allPosts } from "content-collections";
+import { getPublishedPosts } from "@/lib/content";
 import { formatDate } from "@/lib/utils";
 import { DATA } from "@/data/resume";
 import type { Metadata } from "next";
@@ -8,17 +8,12 @@ import { mdxComponents } from "@/mdx-components";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-function getSortedPosts() {
-  return [...allPosts].sort((a, b) => {
-    if (new Date(a.publishedAt) > new Date(b.publishedAt)) {
-      return -1;
-    }
-    return 1;
-  });
-}
+const getSortedPosts = getPublishedPosts;
+
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return allPosts.map((post) => ({
+  return getPublishedPosts().map((post) => ({
     slug: post._meta.path.replace(/\.mdx$/, ""),
   }));
 }
@@ -31,7 +26,7 @@ export async function generateMetadata({
   }>;
 }): Promise<Metadata | undefined> {
   const { slug } = await params;
-  const post = allPosts.find((p) => p._meta.path.replace(/\.mdx$/, "") === slug);
+  const post = getPublishedPosts().find((p) => p._meta.path.replace(/\.mdx$/, "") === slug);
 
   if (!post) {
     return undefined;
@@ -47,6 +42,7 @@ export async function generateMetadata({
   return {
     title,
     description,
+    alternates: { canonical: `/blog/${slug}` },
     openGraph: {
       title,
       description,

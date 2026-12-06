@@ -13,6 +13,17 @@ function getMediaUrl(url?: string) {
   return trimmed || undefined;
 }
 
+/** Shown when a project has no screenshot or video yet. */
+function MediaPlaceholder({ title }: { title: string }) {
+  return (
+    <div className="flex w-full h-48 items-center justify-center bg-linear-to-br from-muted via-background to-muted">
+      <span className="text-3xl font-semibold tracking-tighter text-foreground/80">
+        {title}
+      </span>
+    </div>
+  );
+}
+
 function ProjectImage({ src, alt }: { src: string; alt: string }) {
   const [imageError, setImageError] = useState(false);
 
@@ -47,6 +58,10 @@ interface Props {
     href: string;
   }[];
   className?: string;
+  /** One-line business result shown above the description. */
+  outcome?: string;
+  /** Slug of a case study under /work; when set, the card opens it. */
+  caseStudy?: string;
 }
 
 export function ProjectCard({
@@ -60,7 +75,15 @@ export function ProjectCard({
   video,
   links,
   className,
+  outcome,
+  caseStudy,
 }: Props) {
+  const caseStudyHref = caseStudy ? `/work/${caseStudy}` : undefined;
+  const mainHref = caseStudyHref || href || "#";
+  const mainIsExternal = !caseStudyHref && mainHref.startsWith("http");
+  const mainLinkProps = mainIsExternal
+    ? { target: "_blank", rel: "noopener noreferrer" }
+    : {};
   const mediaVideo = getMediaUrl(video);
   const mediaImage = getMediaUrl(image);
   const [videoError, setVideoError] = useState(false);
@@ -74,12 +97,7 @@ export function ProjectCard({
       )}
     >
       <div className="relative shrink-0">
-        <Link
-          href={href || "#"}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block"
-        >
+        <Link href={mainHref} {...mainLinkProps} className="block">
           {showVideo ? (
             <video
               src={mediaVideo}
@@ -96,7 +114,7 @@ export function ProjectCard({
           ) : mediaImage ? (
             <ProjectImage src={mediaImage} alt={title} />
           ) : (
-            <div className="w-full h-48 bg-muted" />
+            <MediaPlaceholder title={title} />
           )}
         </Link>
         {links && links.length > 0 && (
@@ -128,18 +146,28 @@ export function ProjectCard({
             <time className="text-xs text-muted-foreground">{dates}</time>
           </div>
           <Link
-            href={href || "#"}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={mainHref}
+            {...mainLinkProps}
             className="text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
-            aria-label={`Open ${title}`}
+            aria-label={caseStudyHref ? `Read the ${title} case study` : `Open ${title}`}
           >
             <ArrowUpRight className="h-4 w-4" aria-hidden />
           </Link>
         </div>
+        {outcome && (
+          <p className="text-sm font-medium leading-snug text-pretty">{outcome}</p>
+        )}
         <div className="text-xs flex-1 prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
           <Markdown>{description}</Markdown>
         </div>
+        {caseStudyHref && (
+          <Link
+            href={caseStudyHref}
+            className="text-xs font-medium underline underline-offset-4 hover:text-foreground w-fit"
+          >
+            Read the case study →
+          </Link>
+        )}
         {tags && tags.length > 0 && (
           <div className="flex flex-wrap gap-1 mt-auto">
             {tags.map((tag) => (

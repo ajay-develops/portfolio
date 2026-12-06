@@ -1,5 +1,14 @@
 import { Icons } from "@/components/icons";
-import { HomeIcon, NotebookIcon } from "lucide-react";
+import {
+  BotIcon,
+  BriefcaseIcon,
+  CreditCardIcon,
+  GlobeIcon,
+  HomeIcon,
+  LayoutTemplateIcon,
+  NotebookIcon,
+  SmartphoneIcon,
+} from "lucide-react";
 import { ReactLight } from "@/components/ui/svgs/reactLight";
 import {
   Azure,
@@ -33,16 +42,159 @@ export type HackathonEntry = {
   links: { title: string; icon: ReactNode; href: string }[];
 };
 
+export type Testimonial = {
+  /** Copied word for word from the source; never edit or invent. */
+  quote: string;
+  name: string;
+  role?: string;
+  company?: string;
+  avatarUrl?: string;
+  /** The project the review was left on. */
+  project?: string;
+  /** Star rating out of 5. */
+  rating?: number;
+  date?: string;
+  /** Where the review can be verified, e.g. a Freelancer.com profile. */
+  source?: { label: string; href: string };
+};
+
 export const DATA = {
   name: "Ajay Kumar",
   initials: "AK",
-  url: "https://ajay-develops.vercel.app/",
+  url: "https://ajaydevelops.in",
+  role: "Full-Stack & Mobile Developer",
   location: "Chandigarh, IN",
   locationLink: "https://maps.app.goo.gl/HcqYAkLxNMNQoWHP8",
   description:
-    "Software Engineer turned Entrepreneur. I love building things and helping people. Very active on LinkedIn.",
+    "I build web and mobile apps for startups and growing businesses — from first idea to live on the web, App Store and Play Store.",
   summary:
-    "At the start of 2025, I transitioned into full-time freelancing to focus on building and scaling high-performance web and mobile applications for my clients. Holding a Bachelor's degree in Computer Science and Engineering, I began my career with an internship at a tech company in Mohali and have since contributed to three different companies as a Full Stack Developer. A highly resourceful, self-taught engineer, I built a strong technical foundation through hands-on development and specialized expertise in the MERN stack.",
+    "I'm a full-stack developer working with clients full-time as a freelancer since early 2025. Before that I spent three years building production software at product companies and agencies — healthcare analytics, payments, marketplaces and e-commerce. I take products end to end: backend, web app, mobile app, payments and deployment, so you work with one person who owns the whole thing. Recent work includes [Barbo](https://barbo.in), a salon booking platform serving real salons in 12 Indian languages, and Tailorix, a three-sided tailoring marketplace on web and mobile.",
+  availability: {
+    open: true,
+    note: "Available for new projects",
+  },
+  cta: {
+    bookingUrl: "https://cal.com/ajay-wywezx/30min",
+    whatsappUrl:
+      "https://wa.me/918696260393?text=Hi%20Ajay%2C%20I%20saw%20your%20portfolio%20and%20have%20a%20project%20in%20mind.",
+  },
+  services: [
+    {
+      title: "MVPs & SaaS web apps",
+      description:
+        "Turn an idea into a working product: auth, dashboards, roles, subscriptions and an admin panel, built to grow past launch.",
+      stack: ["Next.js", "Node.js", "Postgres", "MongoDB"],
+      icon: GlobeIcon,
+    },
+    {
+      title: "Mobile apps",
+      description:
+        "Cross-platform iOS and Android apps with React Native and Expo, shipped to the App Store and Play Store.",
+      stack: ["React Native", "Expo", "Firebase"],
+      icon: SmartphoneIcon,
+    },
+    {
+      title: "Payments & subscriptions",
+      description:
+        "Stripe and Razorpay checkouts, tiered plans, paywalls, refunds and reconciliation, for international and Indian customers.",
+      stack: ["Stripe", "Razorpay"],
+      icon: CreditCardIcon,
+    },
+    {
+      title: "Marketing sites with a CMS",
+      description:
+        "Fast landing pages and company sites your team can edit themselves, without calling a developer for every change.",
+      stack: ["Next.js", "Payload", "Prismic", "Sanity", "Webflow"],
+      icon: LayoutTemplateIcon,
+    },
+    {
+      title: "Automation & AI features",
+      description:
+        "CRM and WhatsApp automations, lead pipelines, and AI features like transcription and content generation inside your product.",
+      stack: ["n8n", "GoHighLevel", "WhatsApp", "Gemini", "Vercel AI SDK"],
+      icon: BotIcon,
+    },
+  ],
+  pricing: {
+    hourlyRateUsd: 25,
+    note: "Fixed-price quotes available for well-defined projects. Monthly retainers for ongoing work.",
+  },
+  process: [
+    {
+      title: "Discovery call",
+      description:
+        "A free 30-minute call to understand your goals, users and deadline.",
+    },
+    {
+      title: "Proposal",
+      description:
+        "A written scope with milestones, timeline and cost, so there are no surprises.",
+    },
+    {
+      title: "Build with weekly demos",
+      description:
+        "You see working software every week and can change direction early.",
+    },
+    {
+      title: "Launch & support",
+      description:
+        "Deployment, app store submission and handover, with support after launch.",
+    },
+  ],
+  testimonialsSummary: {
+    text: "4 verified reviews from 2 clients on Freelancer.com, all 5.0 ★",
+    href: "https://www.freelancer.com/u/indianwebdev",
+  },
+  testimonials: [
+    {
+      quote:
+        "Great working with Ajay! I appreciate the effort, dedication, and attention to detail that went into the development. I'm impressed with the overall work. Thank you for delivering this project successfully. Keep up the excellent work!",
+      name: "ziens1",
+      project: "Development of Zema Language Learning App",
+      rating: 5,
+      date: "Dec 2026",
+      source: {
+        label: "Verified review on Freelancer.com",
+        href: "https://www.freelancer.com/projects/javascript/Development-Zema-Language-Learning-App",
+      },
+    },
+    {
+      quote:
+        "Outstanding work! Built a rock-solid, perfectly structured n8n pipeline ahead of schedule. Error handling and CRM sync worked flawlessly out of the box, and the documentation made handover effortless. Fast communication and top-tier expertise—highly recommended!",
+      name: "ziens1",
+      project: "n8n lead pipeline",
+      rating: 5,
+      date: "Oct 2026",
+      source: {
+        label: "Verified review on Freelancer.com",
+        href: "https://www.freelancer.com/projects/javascript/lead-pipeline",
+      },
+    },
+    {
+      quote:
+        "Ajay exceeded my expectations! He built a reliable n8n automation workflow for AI-powered purchase order processing, automated order splitting, & real-time database updates. His attention to detail stood out, especially the Slack alerts for low-confidence AI results to prevent data errors. He delivered on time, communicated effectively, and provided clear video documentation. If you need a skilled automation engineer who understands AI, integrations, & real-world challenges, I highly recommend Ajay!",
+      name: "ziens1",
+      project:
+        "Automated Purchase Order Processing & Supplier Tracking Pipeline (n8n + AI)",
+      rating: 5,
+      date: "Oct 2026",
+      source: {
+        label: "Verified review on Freelancer.com",
+        href: "https://www.freelancer.com/projects/javascript/Automated-Purchase-Order-Processing",
+      },
+    },
+    {
+      quote: "Super happy with Ajay!",
+      name: "alamoslocalmanu",
+      project: "Google Chrome Extension",
+      rating: 5,
+      date: "Jul 2023",
+      source: {
+        label: "Verified review on Freelancer.com",
+        href: "https://www.freelancer.com/projects/google-chrome/Google-Chrome-Extension-36924160",
+      },
+    },
+  ] as Testimonial[],
   avatarUrl: "/my-profile.png",
   skills: [
     { name: "React", icon: ReactLight },
@@ -67,7 +219,8 @@ export const DATA = {
   ],
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
-    // { href: "/blog", icon: NotebookIcon, label: "Blog" },
+    { href: "/work", icon: BriefcaseIcon, label: "Case studies" },
+    { href: "/blog", icon: NotebookIcon, label: "Blog" },
   ],
   contact: {
     email: "ajaydevelops38@gmail.com",
@@ -121,25 +274,8 @@ export const DATA = {
       end: "Present",
       description: `Built and shipped two production platforms end-to-end — backend, web, and mobile apps.
 
-**Tailorix** — on-demand tailoring marketplace · *Node.js, Express, MongoDB, React, React Native, Firebase*
-
-- Built the booking engine covering the full order lifecycle (pending → accepted → in progress → completed → delivered), with pickup/delivery scheduling and rush-order pricing
-- Built a digital measurement book so tailors keep every customer's measurements on file for accurate repeat orders
-- Designed tiered SaaS subscriptions (Home Starter / Shop Growth / Boutique Pro) on Razorpay, unlocking a digital order register and in-app fabric store
-- Integrated dual payment gateways (Razorpay + Stripe) with refund and reconciliation tracking
-- Built phone OTP, Google OAuth, and MPIN login, plus Firebase push notifications and in-app support chat
-
-**Result:** live three-sided marketplace (customers, tailors, admin) across web and mobile.
-
-**Barbo** — local salon discovery & booking platform · *Node.js, Express, MongoDB, React, Expo/React Native*
-
-- Built passwordless OTP login around mobile number as identity, with dual-role support so one number works as both customer and salon owner
-- Solved a legacy data problem by unifying identity lookups across 9+ inconsistent field names
-- Built a tiered subscription paywall (₹199 / ₹499 / ₹999 via Razorpay) gating dashboard access and bookings
-- Built a marketing attribution engine tracking Instagram, WhatsApp, Google, and Facebook referral sources
-- Kept already-published Android APKs working through API changes via versioned legacy route aliases
-
-**Result:** live at barbo.in, serving real salons and customers across 12 Indian languages.`,
+- **Tailorix** — on-demand tailoring marketplace with a full booking engine, SaaS subscriptions and dual payment gateways ([case study](/work/tailorix))
+- **Barbo** — salon discovery and booking platform, live at [barbo.in](https://barbo.in) in 12 Indian languages ([case study](/work/barbo))`,
     },
     {
       company: "WebFactory.Digital",
@@ -232,26 +368,61 @@ export const DATA = {
       start: "2018",
       end: "2024",
     },
-    {
-      school: "Career Line Coaching, Sikar, RJ, IN",
-      href: "https://www.clcsikar.com/",
-      degree: "Higher Secondary education",
-      logoUrl: "/clc.png",
-      start: "2015",
-      end: "2017",
-    },
-    {
-      school: "Sophia Secondary School, Khetri Nagar, RJ, IN",
-      href: "https://sophiakhetrinagar.in/",
-      degree: "Matriculation Degree",
-      logoUrl: "/sophia.png",
-      start: "2003",
-      end: "2015",
-    },
   ],
   projects: [
     {
+      title: "Barbo",
+      href: "https://barbo.in",
+      caseStudy: "barbo",
+      featured: true,
+      dates: "2025 - Present",
+      active: true,
+      outcome: "Live at barbo.in, serving real salons and customers in 12 Indian languages.",
+      description:
+        "Salon discovery and booking platform for India, on web and Android. Passwordless OTP login where one mobile number works as both customer and salon owner, a tiered subscription paywall on Razorpay, and a marketing attribution engine tracking Instagram, WhatsApp, Google and Facebook referrals.",
+      technologies: [
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "React",
+        "React Native",
+        "Expo",
+        "Razorpay",
+      ],
+      links: [
+        {
+          type: "Website",
+          href: "https://barbo.in",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+    },
+    {
+      title: "Tailorix",
+      href: "/work/tailorix",
+      caseStudy: "tailorix",
+      featured: true,
+      dates: "2025 - Present",
+      active: true,
+      outcome: "Live three-sided marketplace (customers, tailors, admin) across web and mobile.",
+      description:
+        "On-demand tailoring marketplace with a booking engine covering the full order lifecycle, a digital measurement book for repeat orders, tiered SaaS subscriptions for tailors, and Razorpay + Stripe payments with refund and reconciliation tracking.",
+      technologies: [
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "React",
+        "React Native",
+        "Firebase",
+        "Razorpay",
+        "Stripe",
+      ],
+      links: [],
+    },
+    {
       title: "ZyraSound",
+      caseStudy: "zyrasound",
+      featured: true,
       href: "https://zyrasound.ajaydevelops.in",
       dates: "2026 - Present",
       active: true,
@@ -460,6 +631,7 @@ export const DATA = {
     },
     {
       title: "Scale Analytics App",
+      caseStudy: "scale-analytics",
       href: "https://app.scale-analytics.com",
       dates: "Mar 2024 - Jan 2025",
       active: true,

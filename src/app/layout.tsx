@@ -7,6 +7,42 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
+import { Analytics } from "@vercel/analytics/next";
+
+const siteTitle = `${DATA.name} — ${DATA.role}`;
+
+// Structured data so search engines understand who this is and what's offered.
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${DATA.url}/#person`,
+      name: DATA.name,
+      jobTitle: DATA.role,
+      url: DATA.url,
+      image: `${DATA.url}${DATA.avatarUrl}`,
+      email: `mailto:${DATA.contact.email}`,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Chandigarh",
+        addressCountry: "IN",
+      },
+      sameAs: Object.values(DATA.contact.social)
+        .map((social) => social.url)
+        .filter((url) => url.startsWith("http")),
+    },
+    {
+      "@type": "ProfessionalService",
+      name: siteTitle,
+      url: DATA.url,
+      founder: { "@id": `${DATA.url}/#person` },
+      areaServed: "Worldwide",
+      description: DATA.description,
+      priceRange: `From $${DATA.pricing.hourlyRateUsd}/hour`,
+    },
+  ],
+}).replace(/</g, "\\u003c");
 
 const geist = Geist({
   subsets: ["latin"],
@@ -23,12 +59,12 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
   title: {
-    default: DATA.name,
+    default: siteTitle,
     template: `%s | ${DATA.name}`,
   },
   description: DATA.description,
   openGraph: {
-    title: `${DATA.name}`,
+    title: siteTitle,
     description: DATA.description,
     url: DATA.url,
     siteName: `${DATA.name}`,
@@ -47,12 +83,8 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: `${DATA.name}`,
+    title: siteTitle,
     card: "summary_large_image",
-  },
-  verification: {
-    google: "",
-    yandex: "",
   },
   icons: {
     icon: "/favicon.ico",
@@ -91,6 +123,11 @@ export default function RootLayout({
               {children}
             </div>
             <Navbar />
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{ __html: jsonLd }}
+            />
+            <Analytics />
           </TooltipProvider>
         </ThemeProvider>
       </body>

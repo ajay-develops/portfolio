@@ -1,0 +1,32 @@
+---
+title: "Why ZyraSound sends notes, not audio"
+publishedAt: "2026-12-07"
+summary: "How ZyraSound lets musicians in different countries play together by sending MIDI over WebRTC data channels and synthesising sound locally in each browser."
+draft: true
+---
+
+{/* TODO(Ajay): draft for you to edit. Add your own numbers (latency you measured, room sizes) and anything that went wrong along the way. */}
+
+When I started building [ZyraSound](https://zyrasound.ajaydevelops.in), the obvious design was to stream each musician's audio to everyone else. That's how video calls work, and it's the wrong shape for playing music together: a continuous audio stream is heavy, and every bit of buffering adds delay you can hear when you try to play in time.
+
+## Send the notes instead
+
+A note on a keyboard is tiny as data: which note, how hard, when it starts and when it stops. That's MIDI. So in ZyraSound, when you press a key, your browser sends that MIDI message to everyone else in the room over a WebRTC data channel, a few bytes per note instead of a stream. Each person's browser then **synthesises everyone's playing locally** with the same instruments.
+
+The instruments are written as AudioWorklets, so sound generation runs on the browser's audio thread instead of competing with the UI.
+
+## Keeping everyone in time
+
+Sending notes quickly isn't enough on its own; everyone also needs to agree on *when* a note should sound. ZyraSound keeps a shared musical clock for the room, so everyone's playing lines up to the same beat.
+
+## What this unlocks
+
+Because the room only exchanges notes, the same data powers other features cheaply:
+
+- **Loop recording**: a loop is just a list of timed notes.
+- **A community feed**: loops are rendered to audio in the browser and published for anyone to hear.
+- **Voice and video** still run peer to peer alongside the music, for talking between takes.
+
+## Takeaway for product teams
+
+The general lesson goes beyond music: before streaming something heavy in real time, ask whether you can send the *events* that produce it and rebuild the result on each client. It's often smaller, faster and easier to make consistent.

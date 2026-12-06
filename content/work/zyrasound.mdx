@@ -1,0 +1,33 @@
+---
+title: "ZyraSound: musicians playing together in real time, across countries"
+client: "Own product"
+summary: "A realtime collaborative music platform where notes travel between browsers as MIDI instead of audio, so musicians in different countries can play in time."
+publishedAt: "2026-01-01"
+role: "Founder and sole engineer"
+stack: ["TypeScript", "Next.js", "React", "WebRTC", "Web Audio API", "AudioWorklet", "Web MIDI", "WebSockets", "Clerk", "Postgres", "Neon", "UploadThing", "Vercel", "Fly.io", "Cloudflare TURN"]
+results:
+  - "Live at zyrasound.ajaydevelops.in"
+  - "A few bytes per note instead of a continuous audio stream"
+  - "Instruments, loop recording, voice/video and a community feed in the browser"
+liveUrl: "https://zyrasound.ajaydevelops.in"
+video: "https://iac6kgxxs9.ufs.sh/f/ESSBJHp77CZBgi65wFUM1XLGkTonNrzOgAaHYpw5QS6yPceK"
+order: 3
+---
+
+<MediaContainer type="video" src="https://iac6kgxxs9.ufs.sh/f/ESSBJHp77CZBgi65wFUM1XLGkTonNrzOgAaHYpw5QS6yPceK" />
+
+## The problem
+
+Playing music together online usually means streaming audio between players, and audio streams add enough delay that people can't stay in time with each other.
+
+## What I built
+
+- **Notes, not audio.** Notes travel between browsers as MIDI over WebRTC data channels, and each person's browser synthesises everyone's playing locally. That's a few bytes per note instead of a stream.
+- **A shared musical clock** keeps everyone in the room in sync.
+- **Browser-native instruments** written as AudioWorklets, plus loop recording.
+- **Peer-to-peer voice and video**, and per-person room invites.
+- **A community feed.** Loops are rendered to audio in the browser and published for anyone to hear.
+
+## The result
+
+ZyraSound is live at [zyrasound.ajaydevelops.in](https://zyrasound.ajaydevelops.in). It shows the kind of realtime, low-level browser work I can bring to a client product: WebRTC, Web Audio and a production deployment across Vercel, Fly.io and Cloudflare.
