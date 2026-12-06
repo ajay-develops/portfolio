@@ -265,12 +265,15 @@ export const DATA = {
   work: [
     {
       company: "SpotX CMS",
-      href: "",
+      href: "https://spotx.in",
       badges: [],
       type: "Full-time · On-site",
       location: "Mohali district, India",
       title: "Senior Software Engineer",
-      logoUrl: "",
+      // The X mark from spotx.in's favicon.svg (SpotX website repo, public/favicon.svg).
+      logoUrl: "/spotx.svg",
+      // Logo is a bare symbol: drawn on `background`; `zoom` makes up for empty space in the image.
+      logoMark: { background: "#0a0a0a", zoom: 1 },
       start: "Oct 2026",
       end: "Present",
       description: "",
@@ -350,9 +353,9 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
       type: "Full-time · On-site",
       location: "Mohali district, India",
       title: "Full Stack Developer",
-      logoUrl: "/scale-healthcare.png",
-      /** The logo is drawn for a white background, so keep it white in dark mode. */
-      logoOnWhite: true,
+      logoUrl: "/scale-healthcare.svg",
+      // Logo is a bare symbol: drawn on `background`; `zoom` makes up for empty space in the image.
+      logoMark: { background: "#ffffff", zoom: 1 },
       start: "Mar 2024",
       end: "Feb 2025",
       description: `**SCALE Healthcare RCM Analytics Portal** · [case study](/work/scale-analytics)
@@ -381,6 +384,8 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
       location: "Kota, Rajasthan, India",
       title: "Web Developer Trainee",
       logoUrl: "/spicetech.png",
+      // Logo is a bare symbol: drawn on `background`; `zoom` makes up for empty space in the image.
+      logoMark: { background: "#ffffff", zoom: 1.3 },
       start: "May 2022",
       end: "Apr 2023",
       description: "",
@@ -393,6 +398,8 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
       location: "Punjab, India",
       title: "Software Intern",
       logoUrl: "/talentelgia.png",
+      // Logo is a bare symbol: drawn on `background`; `zoom` makes up for empty space in the image.
+      logoMark: { background: "#ffffff", zoom: 1.4 },
       start: "Feb 2022",
       end: "Apr 2022",
       description: "",

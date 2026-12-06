@@ -12,34 +12,56 @@ import { ChevronDown, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Markdown from "react-markdown";
 
+/**
+ * Company logo in a fixed-size circle. Two kinds, so every logo reads at the same size:
+ * - "badge": the image has its own coloured background (an app icon); it fills the circle edge to edge.
+ * - "mark": a bare symbol; it sits centred on `background` with the same inset for every mark.
+ * `zoom` fine-tunes a mark whose image has extra empty space around it.
+ */
 function LogoImage({
   src,
   alt,
-  onWhite = false,
+  kind = "badge",
+  background = "#ffffff",
+  zoom = 1,
 }: {
   src: string;
   alt: string;
-  /** Keep a white background behind the logo in both themes. */
-  onWhite?: boolean;
+  kind?: "badge" | "mark";
+  background?: string;
+  zoom?: number;
 }) {
   const [imageError, setImageError] = useState(false);
+  const circle =
+    "size-8 md:size-10 border rounded-full shadow ring-2 ring-border overflow-hidden flex-none";
 
   if (!src || imageError) {
+    return <div className={cn(circle, "bg-muted")} />;
+  }
+
+  if (kind === "badge") {
     return (
-      <div className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border bg-muted flex-none" />
+      <div className={circle}>
+        <img
+          src={src}
+          alt={alt}
+          className="size-full object-cover"
+          onError={() => setImageError(true)}
+        />
+      </div>
     );
   }
 
   return (
-    <img
-      src={src}
-      alt={alt}
-      className={cn(
-        "size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border overflow-hidden object-contain flex-none",
-        onWhite && "bg-white",
-      )}
-      onError={() => setImageError(true)}
-    />
+    <div className={cn(circle, "p-1.5 md:p-2")} style={{ backgroundColor: background }}>
+      <img
+        src={src}
+        alt={alt}
+        className="size-full object-contain"
+        style={zoom === 1 ? undefined : { transform: `scale(${zoom})` }}
+        onError={() => setImageError(true)}
+      />
+    </div>
   );
 }
 
@@ -58,7 +80,9 @@ export default function WorkSection() {
                 <LogoImage
                   src={work.logoUrl}
                   alt={work.company}
-                  onWhite={"logoOnWhite" in work && work.logoOnWhite}
+                  kind={"logoMark" in work ? "mark" : "badge"}
+                  background={"logoMark" in work ? work.logoMark.background : undefined}
+                  zoom={"logoMark" in work ? work.logoMark.zoom : undefined}
                 />
                 <div className="flex-1 min-w-0 gap-0.5 flex flex-col">
                   <div className="font-semibold leading-none flex items-center gap-2">
