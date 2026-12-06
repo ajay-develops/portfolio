@@ -12,7 +12,7 @@ Personal portfolio of Ajay Kumar, live at https://ajaydevelops.in (deployed on V
 - `npx tsc --noEmit`: type-check (run a build first if `allCaseStudies`/`allPosts` imports fail to resolve)
 - There is no test suite.
 
-**pnpm version:** the lockfile is v9 and `node_modules` came from the pnpm 10 store, but the machine's global pnpm is 12. Add or remove packages with `npx -y pnpm@10 add <pkg>`. Avoid `pnpm <script>`: pnpm 12 reinstalls all dependencies before running the script.
+**pnpm version:** the lockfile is v9 and `node_modules` is linked from the pnpm 11 store (`~/Library/pnpm/store/v11`; pnpm 10 refuses it), but the machine's global pnpm is 12. Add or remove packages with `npx -y pnpm@11 add <pkg>`. Avoid `pnpm <script>`: pnpm 12 reinstalls all dependencies before running the script.
 
 ## Architecture
 

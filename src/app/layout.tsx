@@ -84,6 +84,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     title: siteTitle,
+    description: DATA.description,
     card: "summary_large_image",
   },
   icons: {
@@ -105,7 +106,7 @@ export default function RootLayout({
           geistMono.variable,
         )}
       >
-        <ThemeProvider attribute="class" defaultTheme="light">
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <TooltipProvider delayDuration={0}>
             <div className="absolute inset-0 top-0 left-0 right-0 h-[100px] overflow-hidden z-0">
               <FlickeringGrid

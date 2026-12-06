@@ -5,12 +5,73 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Markdown from "react-markdown";
 
 function getMediaUrl(url?: string) {
   const trimmed = url?.trim();
   return trimmed || undefined;
+}
+
+/**
+ * Loops a muted demo video only while it is on screen, so a page of project
+ * cards doesn't download and decode every video at once. Nothing is fetched
+ * until the card first scrolls into view.
+ */
+function LazyVideo({
+  src,
+  poster,
+  onError,
+}: {
+  src: string;
+  poster?: string;
+  onError: () => void;
+}) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [visible, setVisible] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setVisible(entry.isIntersecting);
+        if (entry.isIntersecting) setLoaded(true);
+      },
+      { rootMargin: "200px 0px" },
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video || !loaded) return;
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (visible && !reduceMotion) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }, [visible, loaded]);
+
+  return (
+    <video
+      ref={ref}
+      src={loaded ? src : undefined}
+      poster={poster}
+      loop
+      muted
+      playsInline
+      preload={loaded ? "metadata" : "none"}
+      crossOrigin="anonymous"
+      className="w-full h-48 object-cover bg-muted"
+      onError={loaded ? onError : undefined}
+    />
+  );
 }
 
 /** Shown when a project has no screenshot or video yet. */
@@ -99,16 +160,9 @@ export function ProjectCard({
       <div className="relative shrink-0">
         <Link href={mainHref} {...mainLinkProps} className="block">
           {showVideo ? (
-            <video
-              src={mediaVideo}
+            <LazyVideo
+              src={mediaVideo!}
               poster={mediaImage}
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="metadata"
-              crossOrigin="anonymous"
-              className="w-full h-48 object-cover"
               onError={() => setVideoError(true)}
             />
           ) : mediaImage ? (

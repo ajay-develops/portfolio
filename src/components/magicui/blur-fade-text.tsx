@@ -16,6 +16,10 @@ interface BlurFadeTextProps {
   delay?: number;
   yOffset?: number;
   animateByCharacter?: boolean;
+  /** Element to render (non-character mode only), e.g. "h1" for the page heading. */
+  as?: "span" | "h1" | "h2" | "p";
+  /** Extra text read by screen readers and search engines but not shown. */
+  srOnlySuffix?: string;
 }
 const BlurFadeText = ({
   text,
@@ -26,6 +30,8 @@ const BlurFadeText = ({
   delay = 0,
   yOffset = 8,
   animateByCharacter = false,
+  as = "span",
+  srOnlySuffix,
 }: BlurFadeTextProps) => {
   const defaultVariants: Variants = {
     hidden: { y: -yOffset, opacity: 0, filter: "blur(8px)" },
@@ -64,9 +70,11 @@ const BlurFadeText = ({
     );
   }
 
+  const MotionTag = motion[as];
+
   return (
     <div className="flex">
-      <motion.span
+      <MotionTag
         initial="hidden"
         animate="visible"
         variants={combinedVariants}
@@ -78,7 +86,8 @@ const BlurFadeText = ({
         className={cn("inline-block", className)}
       >
         {text}
-      </motion.span>
+        {srOnlySuffix && <span className="sr-only">{srOnlySuffix}</span>}
+      </MotionTag>
     </div>
   );
 };

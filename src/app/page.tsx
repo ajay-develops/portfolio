@@ -35,7 +35,9 @@ export default function Page() {
                 delay={BLUR_FADE_DELAY}
                 className="text-3xl font-semibold tracking-tighter sm:text-4xl lg:text-5xl"
                 yOffset={8}
+                as="h1"
                 text={`Hi, I'm ${DATA.name.split(" ")[0]}`}
+                srOnlySuffix={` ${DATA.name.split(" ").slice(1).join(" ")}, ${DATA.role.toLowerCase()}`}
               />
               <BlurFadeText
                 className="text-muted-foreground max-w-[600px] md:text-lg lg:text-xl"
@@ -50,7 +52,7 @@ export default function Page() {
               <Avatar className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted">
                 <AvatarImage
                   alt={DATA.name}
-                  src={DATA.avatarUrl}
+                  src={DATA.heroAvatarUrl}
                   className="scale-x-[-1] md:scale-x-100"
                 />
                 <AvatarFallback>{DATA.initials}</AvatarFallback>
@@ -100,21 +102,32 @@ export default function Page() {
           <BlurFade delay={BLUR_FADE_DELAY * 9}>
             <h2 className="text-xl font-bold">Skills</h2>
           </BlurFade>
-          <div className="flex flex-wrap gap-2">
-            {DATA.skills.map((skill, id) => (
-              <BlurFade
-                key={skill.name}
-                delay={BLUR_FADE_DELAY * 10 + id * 0.05}
-              >
-                <div className="border bg-background border-border ring-2 ring-border/20 rounded-xl h-8 w-fit px-4 flex items-center gap-2">
-                  {skill.icon && (
-                    <skill.icon className="size-4 rounded overflow-hidden object-contain" />
-                  )}
-                  <span className="text-foreground text-sm font-medium">
-                    {skill.name}
-                  </span>
+          <div className="flex flex-col gap-5">
+            {DATA.skillGroups.map((group, groupIndex) => (
+              <div key={group} className="flex flex-col gap-2">
+                <BlurFade delay={BLUR_FADE_DELAY * 10 + groupIndex * 0.05}>
+                  <h3 className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                    {group}
+                  </h3>
+                </BlurFade>
+                <div className="flex flex-wrap gap-2">
+                  {DATA.skills
+                    .filter((skill) => skill.group === group)
+                    .map((skill, id) => (
+                      <BlurFade
+                        key={skill.name}
+                        delay={BLUR_FADE_DELAY * 10 + groupIndex * 0.05 + id * 0.03}
+                      >
+                        <div className="border bg-background border-border ring-2 ring-border/20 rounded-xl h-8 w-fit px-4 flex items-center gap-2">
+                          <skill.icon className="size-4 rounded overflow-hidden object-contain" />
+                          <span className="text-foreground text-sm font-medium">
+                            {skill.name}
+                          </span>
+                        </div>
+                      </BlurFade>
+                    ))}
                 </div>
-              </BlurFade>
+              </div>
             ))}
           </div>
         </div>

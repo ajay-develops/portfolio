@@ -3,11 +3,13 @@ import {
   BotIcon,
   BriefcaseIcon,
   CreditCardIcon,
+  FlameIcon,
   GlobeIcon,
   HomeIcon,
   LayoutTemplateIcon,
   NotebookIcon,
   SmartphoneIcon,
+  WorkflowIcon,
 } from "lucide-react";
 import { ReactLight } from "@/components/ui/svgs/reactLight";
 import {
@@ -29,18 +31,6 @@ import { Vercel } from "@/components/ui/svgs/vercel";
 import { AWS } from "@/components/ui/svgs/aws";
 import { Expo } from "@/components/ui/svgs/expo";
 import { Stripe } from "@/components/ui/svgs/stripe";
-import type { ReactNode } from "react";
-
-export type HackathonEntry = {
-  title: string;
-  dates: string;
-  location: string;
-  description: string;
-  image: string;
-  mlh?: string;
-  win?: string;
-  links: { title: string; icon: ReactNode; href: string }[];
-};
 
 export type Testimonial = {
   /** Copied word for word from the source; never edit or invent. */
@@ -195,27 +185,34 @@ export const DATA = {
       },
     },
   ] as Testimonial[],
+  /** Full-size PNG, used by Open Graph images and JSON-LD (the OG renderer can't read WebP). */
   avatarUrl: "/my-profile.png",
+  /** 320px WebP shown in the hero. Regenerate with: cwebp -q 82 -resize 320 320 public/my-profile.png -o public/my-profile.webp */
+  heroAvatarUrl: "/my-profile.webp",
+  skillGroups: ["Frontend", "Mobile", "Backend & data", "Cloud, payments & CMS"],
   skills: [
-    { name: "React", icon: ReactLight },
-    { name: "Next.js", icon: NextjsIconDark },
-    { name: "React Native", icon: ReactLight },
-    { name: "Expo", icon: Expo },
-    { name: "Typescript", icon: Typescript },
-    { name: "Node.js", icon: Nodejs },
-    { name: "Express.js", icon: ExpressJS },
-    { name: "GraphQL", icon: GraphQL },
-    { name: "Postgres", icon: Postgresql },
-    { name: "MongoDB", icon: MongoDB },
-    { name: "Tailwind CSS", icon: TailwindCSS },
-    { name: "Payload CMS", icon: PayloadCMS },
-    { name: "Prismic CMS", icon: PrismicIO },
-    { name: "Docker", icon: Docker },
-    { name: "AWS", icon: AWS },
-    { name: "Azure", icon: Azure },
-    { name: "Google Cloud", icon: GoogleCloud },
-    { name: "Vercel", icon: Vercel },
-    { name: "Stripe", icon: Stripe },
+    { name: "React", icon: ReactLight, group: "Frontend" },
+    { name: "Next.js", icon: NextjsIconDark, group: "Frontend" },
+    { name: "Typescript", icon: Typescript, group: "Frontend" },
+    { name: "Tailwind CSS", icon: TailwindCSS, group: "Frontend" },
+    { name: "React Native", icon: ReactLight, group: "Mobile" },
+    { name: "Expo", icon: Expo, group: "Mobile" },
+    { name: "Firebase", icon: FlameIcon, group: "Mobile" },
+    { name: "Node.js", icon: Nodejs, group: "Backend & data" },
+    { name: "Express.js", icon: ExpressJS, group: "Backend & data" },
+    { name: "GraphQL", icon: GraphQL, group: "Backend & data" },
+    { name: "Postgres", icon: Postgresql, group: "Backend & data" },
+    { name: "MongoDB", icon: MongoDB, group: "Backend & data" },
+    { name: "n8n", icon: WorkflowIcon, group: "Backend & data" },
+    { name: "Stripe", icon: Stripe, group: "Cloud, payments & CMS" },
+    { name: "Razorpay", icon: CreditCardIcon, group: "Cloud, payments & CMS" },
+    { name: "Payload CMS", icon: PayloadCMS, group: "Cloud, payments & CMS" },
+    { name: "Prismic CMS", icon: PrismicIO, group: "Cloud, payments & CMS" },
+    { name: "Docker", icon: Docker, group: "Cloud, payments & CMS" },
+    { name: "AWS", icon: AWS, group: "Cloud, payments & CMS" },
+    { name: "Azure", icon: Azure, group: "Cloud, payments & CMS" },
+    { name: "Google Cloud", icon: GoogleCloud, group: "Cloud, payments & CMS" },
+    { name: "Vercel", icon: Vercel, group: "Cloud, payments & CMS" },
   ],
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
@@ -659,6 +656,4 @@ export const DATA = {
         "https://iac6kgxxs9.ufs.sh/f/ESSBJHp77CZBj5qrOjpPZWcXAiRwJgVpOLxofjNBUrG75ulk",
     },
   ],
-  // Example hackathon entry — uncomment and add to the array to restore the timeline section.
-  hackathons: [] as HackathonEntry[],
 } as const;
