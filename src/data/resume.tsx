@@ -58,7 +58,7 @@ export const DATA = {
   description:
     "I build web and mobile apps for startups and growing businesses — from first idea to live on the web, App Store and Play Store.",
   summary:
-    "I'm a full-stack developer working with clients full-time as a freelancer since early 2025. Before that I spent three years building production software at product companies and agencies — healthcare analytics, payments, marketplaces and e-commerce. I take products end to end: backend, web app, mobile app, payments and deployment, so you work with one person who owns the whole thing. Recent work includes [Barbo](https://barbo.in), a salon booking platform serving real salons in 12 Indian languages, and Tailorix, a three-sided tailoring marketplace on web and mobile.",
+    "I'm a full-stack developer with nearly five years of experience building production software, currently a Senior Software Engineer at SpotX CMS. Before that I built web and mobile products at product companies, agencies and as a freelancer: healthcare analytics, payments, marketplaces and e-commerce. I take products end to end: backend, web app, mobile app, payments and deployment. Recent work includes [Barbo](https://barbo.in), a salon booking platform serving real salons in 12 Indian languages, and Tailorix, a three-sided tailoring marketplace on web and mobile.",
   availability: {
     open: true,
     note: "Available for new projects",
@@ -259,101 +259,143 @@ export const DATA = {
     },
   },
 
+  // Source of truth: Ajay's LinkedIn experience (Dec 2026). Keep titles, company
+  // names, dates and locations exactly as there. Leave `description` empty for
+  // roles LinkedIn has no description for; don't invent responsibilities.
   work: [
+    {
+      company: "SpotX CMS",
+      href: "",
+      badges: [],
+      type: "Full-time · On-site",
+      location: "Mohali district, India",
+      title: "Senior Software Engineer",
+      logoUrl: "",
+      start: "Oct 2026",
+      end: "Present",
+      description: "",
+    },
     {
       company: "Tailorix",
       href: "",
       badges: [],
-      location: "Remote",
+      type: "Full-time · Remote",
+      location: "Panchkula, Haryana, India",
       title: "Software Developer",
       logoUrl: "/tailorix.png",
-      start: "August 2025",
-      end: "Present",
-      description: `Built and shipped two production platforms end-to-end — backend, web, and mobile apps.
+      start: "Aug 2025",
+      end: "Sep 2026",
+      description: `Built and shipped two production platforms end to end: backend, web, and mobile apps.
 
-- **Tailorix** — on-demand tailoring marketplace with a full booking engine, SaaS subscriptions and dual payment gateways ([case study](/work/tailorix))
-- **Barbo** — salon discovery and booking platform, live at [barbo.in](https://barbo.in) in 12 Indian languages ([case study](/work/barbo))`,
+**Tailorix**, an on-demand tailoring marketplace · *Node.js, Express, MongoDB, React, React Native, Firebase, Razorpay, Stripe* · [case study](/work/tailorix)
+
+Connects customers with local tailors on web, iOS and Android, from booking to doorstep pickup and delivery.
+
+- Booking engine covering the full order lifecycle (pending → accepted → in progress → completed → delivered), with per-item measurements, pickup/delivery scheduling and rush-order pricing
+- Tailor marketplace with location-based discovery, favorites and time-limited offers
+- Digital measurement book that stores each customer's measurements per tailor for accurate repeat orders
+- Tiered SaaS subscriptions for tailors (Home Starter / Shop Growth / Boutique Pro) with Razorpay recurring billing, unlocking a digital order register and an in-app fabric store
+- Dual payment gateways (Razorpay + Stripe) with transaction, refund and reconciliation tracking
+- Auth via email/password, phone OTP, Google OAuth and MPIN quick login
+- Firebase push notifications and in-app support chat
+- Admin panel with analytics, Excel exports and content management (blog, careers, inquiries)
+
+**Result:** live three-sided marketplace (customers, tailors, admin) across web and mobile.
+
+**Barbo**, a local salon discovery and booking platform · *Node.js, Express, MongoDB, React, Expo/React Native, Razorpay* · [case study](/work/barbo)
+
+- Passwordless OTP login using the mobile number as identity, with dual roles so one number can be both customer and salon owner
+- Fixed a legacy data problem by unifying identity lookups across 9+ inconsistent field names
+- Tiered subscription paywall for salon owners (₹199 / ₹499 / ₹999 via Razorpay) gating dashboard access and bookings
+- Marketing attribution engine tracking Instagram, WhatsApp, Google and Facebook referral sources for the growth dashboard
+- Kept already-published Android APKs working through API changes using versioned legacy route aliases
+
+**Result:** live at [barbo.in](https://barbo.in), serving real salons and customers, with support for 12 Indian languages.`,
     },
     {
       company: "WebFactory.Digital",
       href: "https://webfactory.digital",
       badges: [],
-      location: "Remote",
-      title: "Freelance Full Stack Developer",
+      type: "Freelance · Remote",
+      location: "Málaga, Andalusia, Spain",
+      title: "Software Developer",
       logoUrl: "/webfactory.png",
-      start: "February 2025",
-      end: "July 2025",
-      description: `Delivered end-to-end web solutions for clients across healthcare, fintech, and consumer domains.
+      start: "Feb 2025",
+      end: "Jul 2025",
+      description: `**Gastro Genius Challenge** (live on App Store and Google Play): a gamified gastroenterology quiz app for medical professionals. Full-stack build.
 
-- Built the [nextgenpayment.eu](https://nextgenpayment.eu) payments website and a medical marketing platform
-- Built high-performance marketing and landing pages with [Next.js](https://docs.nextjs.org/), integrated with Prismic CMS and Sanity CMS for independent content management
-- Shipped the Gastro Genius Challenge cross-platform mobile app for Android and iOS
-- Built the Oboe Automation project to streamline client workflows
-- Designed and shipped full-stack platforms for Logopsi and Odda, covering both front-end and back-end
-- Created and deployed email marketing templates within GoHighLevel CRM for client outreach campaigns`,
+- Backend/API (*Payload CMS 3, Next.js 15, MongoDB, Vercel*): REST and GraphQL APIs for solo quizzes with anti-repeat question delivery; 1-vs-1 async duels with automatic scoring; hearts/jokers game economy with regenerating lives; daily fortune wheel and rewarded-video rewards; leaderboards; rank tiers (Student → GastroGenius); cohort-based course/batch enrollment for institutional content; GoHighLevel CRM sync; broadcast email tooling; admin content-management console
+- Mobile app (*Expo/React Native*): registration, login and password reset; solo and head-to-head gameplay; opponent search and invites; answer/reference result views; notifications; profile and settings; leaderboards; hearts/jokers UI; fortune wheel; rewarded-video caching; image upload; deep linking and native sharing; haptics; native iOS/Android UI polish
+
+**Zema Fidelat**, a language learning app that teaches the Ge'ez script ("Fidel") used to write Tigrinya through a 35-lesson curriculum of letter tracing, flashcards, word games and daily puzzles. Built as three coordinated pieces:
+
+- Expo/React Native app with on-device ONNX handwriting recognition, offline-first SQLite progress sync, and XP/streak/badge gamification
+- Next.js + Payload CMS backend with REST/GraphQL APIs, an admin panel and a parent web dashboard
+- Next.js marketing site at zemafidelat.com
+
+**Oboe Orders Automation (n8n)**: web portal for an AI-driven purchase-order automation pipeline for a Spanish distribution business · *Next.js 16, MongoDB, n8n, GoHighLevel*
+
+- PDF order intake → editable review screen for AI-extracted orders → per-supplier confirmation pages with document upload → final side-by-side PDF comparison for client approval
+- Webhook-driven state machine spanning MongoDB, GoHighLevel and n8n
+
+**Medical Marketing Website**: bilingual (English/Spanish) website and content platform for a healthcare marketing agency · *Next.js, Prismic CMS, TypeScript*
+
+- CMS-composed campaign landing pages, paginated healthcare-marketing blog, video testimonials, GoHighLevel lead-gen forms, full SEO/locale handling
+- Led the App Router/TypeScript rebuild and contributed to the original production site`,
     },
     {
-      company: "Scale Healthcare Pvt. Ltd.",
+      company: "SCALE Healthcare",
       href: "https://www.scale-healthcare.com",
       badges: [],
-      location: "Mohali, Punjab, IN",
+      type: "Full-time · On-site",
+      location: "Mohali district, India",
       title: "Full Stack Developer",
       logoUrl: "/scale-healthcare.png",
-      start: "March 2024",
-      end: "February 2025",
-      description: `Spearheaded full-cycle development of the RCM (Revenue Cycle Management) web application, [Scale Analytics App](https://app.scale-analytics.com), improving data visibility for admins.
+      /** The logo is drawn for a white background, so keep it white in dark mode. */
+      logoOnWhite: true,
+      start: "Mar 2024",
+      end: "Feb 2025",
+      description: `**SCALE Healthcare RCM Analytics Portal** · [case study](/work/scale-analytics)
 
-- Designed and maintained scalable backend services with [Node.js](https://nodejs.org/)/[Express.js](https://expressjs.com/) for high availability and fault tolerance
-- Managed complex data models and aggregation pipelines in MongoDB to ensure data integrity across user roles
-- Integrated [Microsoft PowerBI](https://powerbi.microsoft.com/) reports for real-time decision-making
-- Containerized deployments with [Docker](https://www.docker.com/) on [Azure Cloud](https://azure.microsoft.com/en-in/products/cloud-services)`,
+- Built the frontend and backend of a revenue-cycle-management analytics portal
+- Embedded Microsoft Power BI reports for claims, receivables, denials and productivity tracking across multiple healthcare organizations
+- Deployed on Azure; configured Microsoft Entra ID and tenant setup for authentication and access control`,
     },
     {
-      company: "MarkeStac",
+      company: "A Complete HubSpot Agency (MarkeStac)",
       href: "https://www.markestac.com/",
       badges: [],
-      location: "Mohali, Punjab, IN",
+      type: "Full-time",
+      location: "Chandigarh, India",
       title: "Full Stack Developer",
       logoUrl: "/markestac.png",
-      start: "April 2023",
-      end: "March 2024",
-      description: `Engineered custom websites, bespoke themes, and automated workflows for enterprise clients.
-
-- Integrated HubSpot CMS (HubL) and GoHighLevel CRM with backend Serverless Functions for custom automation
-- Delivered pixel-perfect, localized frontends with React.js, MaterialUI, and i18next
-- Built high-converting custom email templates
-- Expanded platform capabilities through third-party API and secure Stripe integrations`,
+      start: "Apr 2023",
+      end: "Mar 2024",
+      description: "",
     },
     {
-      company: "SpiceTech IT Solutions, Kota",
+      company: "SpiceGems",
       href: "https://spicegems.com/",
       badges: [],
-      location: "Kota, IN",
-      title: "Junior Software Developer",
+      type: "Full-time",
+      location: "Kota, Rajasthan, India",
+      title: "Web Developer Trainee",
       logoUrl: "/spicetech.png",
-      start: "July 2022",
-      end: "April 2023",
-      description: `Developed and optimized custom Shopify extensions and modular theme add-ons.
-
-- Built Shopify add-ons and themes with [Liquid](https://shopify.dev/docs/themes/liquid), JavaScript, and jQuery, focused on cross-browser compatibility
-- Optimized frontend performance with GSAP and Framer Motion for smooth animations
-- Assisted in developing Android applications with React Native, bridging web and mobile experiences`,
+      start: "May 2022",
+      end: "Apr 2023",
+      description: "",
     },
     {
-      company: "Talentelgia Technologies",
+      company: "Talentelgia Technologies Pvt Ltd",
       href: "https://talentelgia.com/",
       badges: [],
-      location: "Mohali, IN",
+      type: "Full-time",
+      location: "Punjab, India",
       title: "Software Intern",
       logoUrl: "/talentelgia.png",
       start: "Feb 2022",
-      end: "June 2022",
-      description: `Gained hands-on, foundational full-stack development experience within an agile engineering team.
-
-- Built web projects with HTML, CSS, Bootstrap, JavaScript, jQuery, Node.js, Express.js, EJS, and MongoDB
-- Built an e-commerce storefront with a React.js front end and an Express.js back end
-- Built an online calculator and a browser game inspired by Chrome's dino game
-- Used Git/GitHub for version control and ran API testing through Postman`,
+      end: "Apr 2022",
+      description: "",
     },
   ],
   education: [

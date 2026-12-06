@@ -12,7 +12,16 @@ import { ChevronDown, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Markdown from "react-markdown";
 
-function LogoImage({ src, alt }: { src: string; alt: string }) {
+function LogoImage({
+  src,
+  alt,
+  onWhite = false,
+}: {
+  src: string;
+  alt: string;
+  /** Keep a white background behind the logo in both themes. */
+  onWhite?: boolean;
+}) {
   const [imageError, setImageError] = useState(false);
 
   if (!src || imageError) {
@@ -25,7 +34,10 @@ function LogoImage({ src, alt }: { src: string; alt: string }) {
     <img
       src={src}
       alt={alt}
-      className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border overflow-hidden object-contain flex-none"
+      className={cn(
+        "size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border overflow-hidden object-contain flex-none",
+        onWhite && "bg-white",
+      )}
       onError={() => setImageError(true)}
     />
   );
@@ -43,7 +55,11 @@ export default function WorkSection() {
           <AccordionTrigger className="hover:no-underline p-0 cursor-pointer transition-colors rounded-none group [&>svg]:hidden">
             <div className="flex items-center gap-x-3 justify-between w-full text-left">
               <div className="flex items-center gap-x-3 flex-1 min-w-0">
-                <LogoImage src={work.logoUrl} alt={work.company} />
+                <LogoImage
+                  src={work.logoUrl}
+                  alt={work.company}
+                  onWhite={"logoOnWhite" in work && work.logoOnWhite}
+                />
                 <div className="flex-1 min-w-0 gap-0.5 flex flex-col">
                   <div className="font-semibold leading-none flex items-center gap-2">
                     {work.company}
@@ -78,7 +94,10 @@ export default function WorkSection() {
             </div>
           </AccordionTrigger>
           <AccordionContent className="p-0 ml-13 text-xs sm:text-sm prose prose-sm max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert prose-p:my-2 prose-ul:my-2 prose-li:my-1 prose-strong:text-foreground">
-            <Markdown>{work.description}</Markdown>
+            <p className="not-prose text-xs text-muted-foreground mb-2">
+              {[work.type, work.location].filter(Boolean).join(" · ")}
+            </p>
+            {work.description && <Markdown>{work.description}</Markdown>}
           </AccordionContent>
         </AccordionItem>
       ))}
