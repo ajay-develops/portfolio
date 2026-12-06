@@ -221,7 +221,6 @@ export const DATA = {
   ],
   contact: {
     email: "ajaydevelops38@gmail.com",
-    tel: "+918696260393",
     social: {
       GitHub: {
         name: "GitHub",

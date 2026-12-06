@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MailIcon, PhoneIcon } from "lucide-react";
+import { MailIcon } from "lucide-react";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 import { DATA } from "@/data/resume";
 import { CtaButtons } from "@/components/cta-buttons";
@@ -37,13 +37,6 @@ export default function ContactSection() {
           >
             <MailIcon className="size-4" />
             {DATA.contact.email}
-          </Link>
-          <Link
-            href={`tel:${DATA.contact.tel}`}
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
-          >
-            <PhoneIcon className="size-4" />
-            {DATA.contact.tel.replace(/^\+91/, "+91 ")}
           </Link>
         </div>
       </div>
