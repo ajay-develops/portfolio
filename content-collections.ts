@@ -47,6 +47,16 @@ const caseStudies = defineCollection({
         liveUrl: z.string().optional(),
         /** Lower numbers are listed first on /work. */
         order: z.number().default(100),
+        /** Product screen for the link preview image; without it the plain text card is used. */
+        preview: z
+            .object({
+                /** PNG in public/, shown at actual size: 354x544 for a phone, 482x508 for a browser. */
+                image: z.string(),
+                /** The project's colour, behind the screen. */
+                color: z.string(),
+                frame: z.enum(["phone", "browser"]),
+            })
+            .optional(),
         content: z.string(),
     }),
     transform: async (document, context) => {
