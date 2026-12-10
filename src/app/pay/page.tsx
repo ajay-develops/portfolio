@@ -2,12 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { DATA } from "@/data/resume";
+import { ogDefaults } from "@/lib/og-metadata";
+
+const title = "Pay an invoice";
+const description = `Invoice payment information for ${DATA.name}.`;
+const url = "https://pay.ajaydevelops.in";
 
 export const metadata: Metadata = {
-  title: "Pay an invoice",
-  description: `Invoice payment information for ${DATA.name}.`,
-  alternates: { canonical: "https://pay.ajaydevelops.in" },
+  title,
+  description,
+  alternates: { canonical: url },
   robots: { index: false, follow: true },
+  openGraph: { ...ogDefaults, title, description, type: "website", url },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function PayPage() {

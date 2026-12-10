@@ -55,8 +55,8 @@ export const DATA = {
   brand: "Ajay Develops",
   url: "https://ajaydevelops.in",
   role: "Senior Software Engineer",
-  /** Browser tab and search result title: says what clients search for, not the job title. */
-  seoTitle: "Ajay Kumar — Web & Mobile App Developer for Startups",
+  /** Browser tab, search result and link preview title: the role, plus what clients search for. */
+  seoTitle: "Ajay Kumar — Senior Software Engineer, Web & Mobile Apps",
   location: "Chandigarh, IN",
   locationLink: "https://maps.app.goo.gl/HcqYAkLxNMNQoWHP8",
   description:
