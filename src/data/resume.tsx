@@ -329,11 +329,11 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
 - Backend/API (*Payload CMS 3, Next.js 15, MongoDB, Vercel*): REST and GraphQL APIs for solo quizzes with anti-repeat question delivery; 1-vs-1 async duels with automatic scoring; hearts/jokers game economy with regenerating lives; daily fortune wheel and rewarded-video rewards; leaderboards; rank tiers (Student → GastroGenius); cohort-based course/batch enrollment for institutional content; GoHighLevel CRM sync; broadcast email tooling; admin content-management console
 - Mobile app (*Expo/React Native*): registration, login and password reset; solo and head-to-head gameplay; opponent search and invites; answer/reference result views; notifications; profile and settings; leaderboards; hearts/jokers UI; fortune wheel; rewarded-video caching; image upload; deep linking and native sharing; haptics; native iOS/Android UI polish
 
-**Zema Fidelat**, a language learning app that teaches the Ge'ez script ("Fidel") used to write Tigrinya through a 35-lesson curriculum of letter tracing, flashcards, word games and daily puzzles. Built as three coordinated pieces:
+**Tigrinya Learning App**, a language learning app that teaches the Ge'ez script ("Fidel") used to write Tigrinya through a 35-lesson curriculum of letter tracing, flashcards, word games and daily puzzles. Built as three coordinated pieces:
 
 - Expo/React Native app with on-device ONNX handwriting recognition, offline-first SQLite progress sync, and XP/streak/badge gamification
 - Next.js + Payload CMS backend with REST/GraphQL APIs, an admin panel and a parent web dashboard
-- Next.js marketing site at zemafidelat.com
+- Next.js marketing site
 
 **Oboe Orders Automation (n8n)**: web portal for an AI-driven purchase-order automation pipeline for a Spanish distribution business · *Next.js 16, MongoDB, n8n, GoHighLevel*
 
@@ -414,9 +414,18 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
       end: "2024",
     },
   ],
+  // Filter buttons above the projects, in this order. Each project lists one or more ids in `categories`.
+  projectCategories: [
+    { id: "website", label: "Websites" },
+    { id: "web-app", label: "Web apps" },
+    { id: "mobile", label: "Mobile apps" },
+    { id: "automation", label: "AI & automation" },
+    { id: "extension", label: "Browser extensions" },
+  ],
   projects: [
     {
       title: "Barbo",
+      categories: ["mobile", "web-app"],
       image: "/projects/barbo.webp",
       href: "https://barbo.in",
       caseStudy: "barbo",
@@ -445,6 +454,7 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
     },
     {
       title: "Tailorix",
+      categories: ["mobile", "web-app"],
       image: "/projects/tailorix.webp",
       href: "/work/tailorix",
       caseStudy: "tailorix",
@@ -468,6 +478,7 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
     },
     {
       title: "ZyraSound",
+      categories: ["web-app"],
       image: "/projects/zyrasound.webp",
       caseStudy: "zyrasound",
       featured: true,
@@ -502,7 +513,132 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
       ],
     },
     {
+      title: "SpotX Website",
+      categories: ["website"],
+      image: "/projects/spotx.webp",
+      href: "https://spotx.in",
+      dates: "Oct 2026 - Present",
+      active: true,
+      outcome: "Live at spotx.in, with content the marketing team can edit without a developer.",
+      description:
+        "Marketing website for SpotX, a digital signage and DOOH advertising platform. A static Astro site of more than 35 pages, with page content, pricing, customer quotes and the blog managed in Sanity, draft previews for editors, a lead form, and automated Playwright tests.",
+      technologies: [
+        "Astro",
+        "TypeScript",
+        "Preact",
+        "Sanity",
+        "Playwright",
+        "Vercel",
+      ],
+      links: [
+        {
+          type: "Website",
+          href: "https://spotx.in",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+    },
+    {
+      title: "Spotlight CP67 Walkthrough",
+      categories: ["website"],
+      image: "/projects/spotlight-cp67.webp",
+      href: "https://cp67.itsspotlight.com",
+      dates: "Nov 2026",
+      active: true,
+      outcome: "Lets brands walk through CP67 mall and see its ad screens before they book.",
+      description:
+        "Scroll-driven walkthrough for It's Spotlight, a DOOH advertising company. Scrolling moves a drone-style shot through the mall frame by frame, forwards and backwards, stopping at each ad screen. Frames are drawn on canvas in versions sized for phones, tablets and wide screens, with still images for visitors who prefer reduced motion.",
+      technologies: [
+        "TypeScript",
+        "GSAP",
+        "Canvas",
+        "Vite",
+        "Vercel",
+      ],
+      links: [
+        {
+          type: "Website",
+          href: "https://cp67.itsspotlight.com",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+    },
+    {
+      title: "Mohali Estates",
+      categories: ["website"],
+      image: "/projects/mohali-estates.webp",
+      href: "https://mohaliestates.com",
+      dates: "Sep 2026 - Oct 2026",
+      active: true,
+      outcome: "Buyers answer a few quick questions first, so each WhatsApp enquiry arrives with the details the broker needs.",
+      description:
+        "Website and lead qualifier for a real estate brokerage in Mohali. Visitors tap through a short form on what they want, where and how soon, then WhatsApp opens with a ready-written summary while the broker gets an email marking the lead hot, warm or cold. Includes a separate flow for GMADA LOIs and a page for checking the firm's RERA registration.",
+      technologies: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Zod",
+        "Resend",
+        "Vercel",
+      ],
+      links: [
+        {
+          type: "Website",
+          href: "https://mohaliestates.com",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+    },
+    {
+      title: "Qfive",
+      categories: ["website"],
+      image: "/projects/qfive.webp",
+      href: "https://qfive.in",
+      dates: "Aug 2026",
+      active: true,
+      outcome: "One site for the agency's marketing, software and video work, with every enquiry saved and emailed to the team.",
+      description:
+        "Website for a digital and creative agency in Chandigarh. A fast static Astro site with software case studies, a video reel and client pages. Contact form enquiries are saved to Sanity, where the team sorts them, and emailed through Resend.",
+      technologies: [
+        "Astro",
+        "Sanity",
+        "Resend",
+        "Vercel",
+      ],
+      links: [
+        {
+          type: "Website",
+          href: "https://qfive.in",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+    },
+    {
+      // Client project shown without its brand: no product or client name, logo or links.
+      title: "Tigrinya Learning App",
+      categories: ["mobile"],
+      image: "/projects/tigrinya-learning-app.webp",
+      dates: "2026",
+      active: true,
+      outcome: "Live on the App Store and Google Play, free for families.",
+      description:
+        "Mobile app that teaches children and adults to read and write Tigrinya. 32 lessons cover 224 letters through guided tracing, picture flashcards, word games and a daily puzzle, all with recorded pronunciation. Progress works offline and syncs to an account, with family profiles, a parent lock, streaks and badges. I also built the backend, the website and an editor where the client updates words, pictures and recordings.",
+      technologies: [
+        "React Native",
+        "Expo",
+        "TypeScript",
+        "SQLite",
+        "Next.js",
+        "Payload CMS",
+        "MongoDB",
+        "Vercel",
+      ],
+      links: [],
+    },
+    {
       title: "Gastro Genius Challenge",
+      categories: ["mobile"],
       image: "/projects/gastro-genius.webp",
       href: "https://gastrogeniuschallenge.com",
       dates: "April 2025 - Present",
@@ -536,6 +672,7 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
     },
     {
       title: "SubGenAI",
+      categories: ["web-app", "automation"],
       image: "/projects/subgenai.webp",
       href: "https://subgenai.ajaydevelops.in",
       dates: "2026 - Present",
@@ -569,6 +706,7 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
     },
     {
       title: "Webpage Showcase",
+      categories: ["extension"],
       image: "/projects/webpage-showcase.webp",
       href: "https://chromewebstore.google.com/detail/jfgegogopcpjgmenieojcjnppikopdag?utm_source=item-share-cb",
       dates: "2026",
@@ -599,6 +737,7 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
     },
     {
       title: "Logopsi Estudios Ed Tech WebApp",
+      categories: ["web-app"],
       image: "/projects/logopsi-estudios.webp",
       href: "https://app.logopsiestudios.com",
       dates: "Jan 2025 - March 2025",
@@ -628,6 +767,7 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
     },
     {
       title: "NextGenPayment Website & Marketing",
+      categories: ["website", "automation"],
       image: "/projects/nextgenpayment.webp",
       href: "https://www.nextgenpayment.eu",
       dates: "June 2025 - July 2025",
@@ -645,6 +785,7 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
     },
     {
       title: "Open-Source WhatsApp CRM Automator",
+      categories: ["automation", "extension"],
       image: "/projects/whatsapp-crm.webp",
       href: "https://github.com/ajay-develops/whatsapp-bot.git",
       dates: "July 2024 - August 2024",
@@ -671,6 +812,7 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
     },
     {
       title: "Scale Analytics App",
+      categories: ["web-app"],
       image: "/projects/scale-analytics.webp",
       caseStudy: "scale-analytics",
       href: "https://app.scale-analytics.com",

@@ -46,6 +46,7 @@ function ProjectImage({ src, alt }: { src: string; alt: string }) {
 
 interface Props {
   title: string;
+  /** Leave out, with no case study, for a card that links nowhere. */
   href?: string;
   description: string;
   dates: string;
@@ -79,28 +80,34 @@ export function ProjectCard({
   caseStudy,
 }: Props) {
   const caseStudyHref = caseStudy ? `/work/${caseStudy}` : undefined;
-  const mainHref = caseStudyHref || href || "#";
-  const mainIsExternal = !caseStudyHref && mainHref.startsWith("http");
+  const mainHref = caseStudyHref || href;
+  const mainIsExternal = !caseStudyHref && Boolean(mainHref?.startsWith("http"));
   const mainLinkProps = mainIsExternal
     ? { target: "_blank", rel: "noopener noreferrer" }
     : {};
   const mediaImage = getMediaUrl(image);
+  const media = mediaImage ? (
+    <ProjectImage src={mediaImage} alt={title} />
+  ) : (
+    <MediaPlaceholder title={title} />
+  );
 
   return (
     <div
       className={cn(
-        "flex flex-col h-full border border-border rounded-xl overflow-hidden hover:ring-2 cursor-pointer hover:ring-muted transition-all duration-200",
+        "flex flex-col h-full border border-border rounded-xl overflow-hidden transition-all duration-200",
+        mainHref && "hover:ring-2 cursor-pointer hover:ring-muted",
         className,
       )}
     >
       <div className="relative shrink-0">
-        <Link href={mainHref} {...mainLinkProps} className="block">
-          {mediaImage ? (
-            <ProjectImage src={mediaImage} alt={title} />
-          ) : (
-            <MediaPlaceholder title={title} />
-          )}
-        </Link>
+        {mainHref ? (
+          <Link href={mainHref} {...mainLinkProps} className="block">
+            {media}
+          </Link>
+        ) : (
+          media
+        )}
         {links && links.length > 0 && (
           <div className="absolute top-2 right-2 flex flex-wrap gap-2">
             {links.map((link, idx) => (
@@ -129,14 +136,16 @@ export function ProjectCard({
             <h3 className="font-semibold">{title}</h3>
             <time className="text-xs text-muted-foreground">{dates}</time>
           </div>
-          <Link
-            href={mainHref}
-            {...mainLinkProps}
-            className="text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
-            aria-label={caseStudyHref ? `Read the ${title} case study` : `Open ${title}`}
-          >
-            <ArrowUpRight className="h-4 w-4" aria-hidden />
-          </Link>
+          {mainHref && (
+            <Link
+              href={mainHref}
+              {...mainLinkProps}
+              className="text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
+              aria-label={caseStudyHref ? `Read the ${title} case study` : `Open ${title}`}
+            >
+              <ArrowUpRight className="h-4 w-4" aria-hidden />
+            </Link>
+          )}
         </div>
         {outcome && (
           <p className="text-sm font-medium leading-snug text-pretty">{outcome}</p>
