@@ -417,6 +417,7 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
   projects: [
     {
       title: "Barbo",
+      image: "/projects/barbo.webp",
       href: "https://barbo.in",
       caseStudy: "barbo",
       featured: true,
@@ -444,6 +445,7 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
     },
     {
       title: "Tailorix",
+      image: "/projects/tailorix.webp",
       href: "/work/tailorix",
       caseStudy: "tailorix",
       featured: true,
@@ -466,6 +468,7 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
     },
     {
       title: "ZyraSound",
+      image: "/projects/zyrasound.webp",
       caseStudy: "zyrasound",
       featured: true,
       href: "https://zyrasound.ajaydevelops.in",
@@ -497,11 +500,10 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
           icon: <Icons.globe className="size-3" />,
         },
       ],
-      video:
-        "https://iac6kgxxs9.ufs.sh/f/ESSBJHp77CZBgi65wFUM1XLGkTonNrzOgAaHYpw5QS6yPceK",
     },
     {
       title: "Gastro Genius Challenge",
+      image: "/projects/gastro-genius.webp",
       href: "https://gastrogeniuschallenge.com",
       dates: "April 2025 - Present",
       active: true,
@@ -531,11 +533,10 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
         //   icon: <Icons.github className="size-3" />,
         // },
       ],
-      image:
-        "https://iac6kgxxs9.ufs.sh/f/ESSBJHp77CZBRULkruqMeA8OxbdIqXY1hg7CDuZa2vPTUL6n",
     },
     {
       title: "SubGenAI",
+      image: "/projects/subgenai.webp",
       href: "https://subgenai.ajaydevelops.in",
       dates: "2026 - Present",
       active: true,
@@ -565,10 +566,10 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
           icon: <Icons.github className="size-3" />,
         },
       ],
-      video:"https://iac6kgxxs9.ufs.sh/f/ESSBJHp77CZBbGNMxjKjgUAxV0v5liqd9uGHDILR1rP8yMhF"
     },
     {
       title: "Webpage Showcase",
+      image: "/projects/webpage-showcase.webp",
       href: "https://chromewebstore.google.com/detail/jfgegogopcpjgmenieojcjnppikopdag?utm_source=item-share-cb",
       dates: "2026",
       active: true,
@@ -595,10 +596,10 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
           icon: <Icons.globe className="size-3" />,
         }
       ],
-      video: "https://iac6kgxxs9.ufs.sh/f/ESSBJHp77CZBAatSy3Zz7XQ9nZ8MwxB1KkNPUT4RvFVepai5"
     },
     {
       title: "Logopsi Estudios Ed Tech WebApp",
+      image: "/projects/logopsi-estudios.webp",
       href: "https://app.logopsiestudios.com",
       dates: "Jan 2025 - March 2025",
       active: true,
@@ -624,11 +625,10 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
           icon: <Icons.globe className="size-3" />,
         },
       ],
-      image:
-        "https://iac6kgxxs9.ufs.sh/f/ESSBJHp77CZBi676LkJsse8ntChD1c7bP2VONgfRliZx9BwS",
     },
     {
       title: "NextGenPayment Website & Marketing",
+      image: "/projects/nextgenpayment.webp",
       href: "https://www.nextgenpayment.eu",
       dates: "June 2025 - July 2025",
       active: true,
@@ -642,13 +642,10 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
           icon: <Icons.globe className="size-3" />,
         },
       ],
-      image:
-        "https://iac6kgxxs9.ufs.sh/f/ESSBJHp77CZBcmxNdSQ3pzGFbN9tPDEgi7XYIlm1QwkMZCUH",
-      video:
-        "https://iac6kgxxs9.ufs.sh/f/ESSBJHp77CZBESUEnOD77CZBAWTz298VgUFfJmyLeSnrExP1",
     },
     {
       title: "Open-Source WhatsApp CRM Automator",
+      image: "/projects/whatsapp-crm.webp",
       href: "https://github.com/ajay-develops/whatsapp-bot.git",
       dates: "July 2024 - August 2024",
       active: false,
@@ -671,11 +668,10 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
           icon: <Icons.github className="size-3" />,
         },
       ],
-      video:
-        "https://iac6kgxxs9.ufs.sh/f/ESSBJHp77CZBr4wOVf3Fxjn6asdV5k4K3vJOGwREu9g0cWli",
     },
     {
       title: "Scale Analytics App",
+      image: "/projects/scale-analytics.webp",
       caseStudy: "scale-analytics",
       href: "https://app.scale-analytics.com",
       dates: "Mar 2024 - Jan 2025",
@@ -700,8 +696,6 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
           icon: <Icons.globe className="size-3" />,
         },
       ],
-      image:
-        "https://iac6kgxxs9.ufs.sh/f/ESSBJHp77CZBj5qrOjpPZWcXAiRwJgVpOLxofjNBUrG75ulk",
     },
   ],
 } as const;

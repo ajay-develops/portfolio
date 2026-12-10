@@ -28,8 +28,7 @@ export default function ProjectsSection() {
                 description={project.description}
                 dates={project.dates}
                 tags={project.technologies}
-                image={"image" in project ? project.image : undefined}
-                video={"video" in project ? project.video : undefined}
+                image={project.image}
                 links={project.links}
                 outcome={"outcome" in project ? project.outcome : undefined}
                 caseStudy={"caseStudy" in project ? project.caseStudy : undefined}

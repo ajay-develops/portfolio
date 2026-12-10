@@ -44,7 +44,6 @@ const caseStudies = defineCollection({
         results: z.array(z.string()),
         liveUrl: z.string().optional(),
         image: z.string().optional(),
-        video: z.string().optional(),
         /** Lower numbers are listed first on /work. */
         order: z.number().default(100),
         content: z.string(),

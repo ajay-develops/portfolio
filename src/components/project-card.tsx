@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import Markdown from "react-markdown";
 
 function getMediaUrl(url?: string) {
@@ -13,71 +13,10 @@ function getMediaUrl(url?: string) {
   return trimmed || undefined;
 }
 
-/**
- * Loops a muted demo video only while it is on screen, so a page of project
- * cards doesn't download and decode every video at once. Nothing is fetched
- * until the card first scrolls into view.
- */
-function LazyVideo({
-  src,
-  poster,
-  onError,
-}: {
-  src: string;
-  poster?: string;
-  onError: () => void;
-}) {
-  const ref = useRef<HTMLVideoElement>(null);
-  const [visible, setVisible] = useState(false);
-  const [loaded, setLoaded] = useState(false);
-
-  useEffect(() => {
-    const video = ref.current;
-    if (!video) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setVisible(entry.isIntersecting);
-        if (entry.isIntersecting) setLoaded(true);
-      },
-      { rootMargin: "200px 0px" },
-    );
-    observer.observe(video);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const video = ref.current;
-    if (!video || !loaded) return;
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    if (visible && !reduceMotion) {
-      video.play().catch(() => {});
-    } else {
-      video.pause();
-    }
-  }, [visible, loaded]);
-
-  return (
-    <video
-      ref={ref}
-      src={loaded ? src : undefined}
-      poster={poster}
-      loop
-      muted
-      playsInline
-      preload={loaded ? "metadata" : "none"}
-      crossOrigin="anonymous"
-      className="w-full h-48 object-cover bg-muted"
-      onError={loaded ? onError : undefined}
-    />
-  );
-}
-
-/** Shown when a project has no screenshot or video yet. */
+/** Shown when a project has no image yet. */
 function MediaPlaceholder({ title }: { title: string }) {
   return (
-    <div className="flex w-full h-48 items-center justify-center bg-linear-to-br from-muted via-background to-muted">
+    <div className="flex w-full aspect-[16/10] items-center justify-center bg-linear-to-br from-muted via-background to-muted">
       <span className="text-3xl font-semibold tracking-tighter text-foreground/80">
         {title}
       </span>
@@ -89,16 +28,17 @@ function ProjectImage({ src, alt }: { src: string; alt: string }) {
   const [imageError, setImageError] = useState(false);
 
   if (!src || imageError) {
-    return <div className="w-full h-48 bg-muted" />;
+    return <div className="w-full aspect-[16/10] bg-muted" />;
   }
 
   return (
     <img
       src={src}
       alt={alt}
-      className="w-full h-48 object-cover"
-      crossOrigin="anonymous"
-      referrerPolicy="no-referrer"
+      width={1280}
+      height={800}
+      loading="lazy"
+      className="w-full aspect-[16/10] object-cover"
       onError={() => setImageError(true)}
     />
   );
@@ -111,8 +51,8 @@ interface Props {
   dates: string;
   tags: readonly string[];
   link?: string;
+  /** 1280x800 card image in public/projects. */
   image?: string;
-  video?: string;
   links?: readonly {
     icon: React.ReactNode;
     type: string;
@@ -133,7 +73,6 @@ export function ProjectCard({
   tags,
   link,
   image,
-  video,
   links,
   className,
   outcome,
@@ -145,10 +84,7 @@ export function ProjectCard({
   const mainLinkProps = mainIsExternal
     ? { target: "_blank", rel: "noopener noreferrer" }
     : {};
-  const mediaVideo = getMediaUrl(video);
   const mediaImage = getMediaUrl(image);
-  const [videoError, setVideoError] = useState(false);
-  const showVideo = Boolean(mediaVideo) && !videoError;
 
   return (
     <div
@@ -159,13 +95,7 @@ export function ProjectCard({
     >
       <div className="relative shrink-0">
         <Link href={mainHref} {...mainLinkProps} className="block">
-          {showVideo ? (
-            <LazyVideo
-              src={mediaVideo!}
-              poster={mediaImage}
-              onError={() => setVideoError(true)}
-            />
-          ) : mediaImage ? (
+          {mediaImage ? (
             <ProjectImage src={mediaImage} alt={title} />
           ) : (
             <MediaPlaceholder title={title} />
