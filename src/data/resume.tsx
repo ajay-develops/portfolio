@@ -52,13 +52,13 @@ export const DATA = {
   name: "Ajay Kumar",
   initials: "AK",
   url: "https://ajaydevelops.in",
-  role: "Full-Stack & Mobile Developer",
+  role: "Senior Software Engineer",
   location: "Chandigarh, IN",
   locationLink: "https://maps.app.goo.gl/HcqYAkLxNMNQoWHP8",
   description:
     "I build web and mobile apps for startups and growing businesses — from first idea to live on the web, App Store and Play Store.",
   summary:
-    "I'm a full-stack developer with nearly five years of experience building production software, currently a Senior Software Engineer at SpotX CMS. Before that I built web and mobile products at product companies, agencies and as a freelancer: healthcare analytics, payments, marketplaces and e-commerce. I take products end to end: backend, web app, mobile app, payments and deployment. Recent work includes [Barbo](https://barbo.in), a salon booking platform serving real salons in 12 Indian languages, and Tailorix, a three-sided tailoring marketplace on web and mobile.",
+    "I'm a Senior Software Engineer at SpotX CMS with nearly five years of experience building production software. Before that I built web and mobile products at product companies, agencies and as a freelancer: healthcare analytics, payments, marketplaces and e-commerce. I take products end to end: backend, web app, mobile app, payments and deployment. Recent work includes [Barbo](https://barbo.in), a salon booking platform serving real salons in 12 Indian languages, and Tailorix, a three-sided tailoring marketplace on web and mobile.",
   availability: {
     open: true,
     note: "Available for new projects",

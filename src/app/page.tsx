@@ -37,7 +37,12 @@ export default function Page() {
                 yOffset={8}
                 as="h1"
                 text={`Hi, I'm ${DATA.name.split(" ")[0]}`}
-                srOnlySuffix={` ${DATA.name.split(" ").slice(1).join(" ")}, ${DATA.role.toLowerCase()}`}
+                srOnlySuffix={` ${DATA.name.split(" ").slice(1).join(" ")}`}
+              />
+              <BlurFadeText
+                className="font-medium md:text-lg lg:text-xl"
+                delay={BLUR_FADE_DELAY}
+                text={DATA.role}
               />
               <BlurFadeText
                 className="text-muted-foreground max-w-[600px] md:text-lg lg:text-xl"
