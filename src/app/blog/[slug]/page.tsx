@@ -1,4 +1,5 @@
 import { getPublishedPosts } from "@/lib/content";
+import { ogDefaults, ogImage } from "@/lib/og-metadata";
 import { formatDate } from "@/lib/utils";
 import { DATA } from "@/data/resume";
 import type { Metadata } from "next";
@@ -38,32 +39,29 @@ export async function generateMetadata({
     summary: description,
     image,
   } = post;
+  // A post can set its own image; otherwise it gets the generated one.
+  const previewImage = image
+    ? { url: `${DATA.url}${image}`, alt: title }
+    : ogImage(`/blog/${slug}`, `${title}. Blog post by ${DATA.brand}`);
 
   return {
     title,
     description,
     alternates: { canonical: `/blog/${slug}` },
     openGraph: {
+      ...ogDefaults,
       title,
       description,
       type: "article",
       publishedTime,
       url: `${DATA.url}/blog/${slug}`,
-      ...(image && {
-        images: [
-          {
-            url: `${DATA.url}${image}`,
-          },
-        ],
-      }),
+      images: [previewImage],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      ...(image && {
-        images: [`${DATA.url}${image}`],
-      }),
+      images: [previewImage],
     },
   };
 }

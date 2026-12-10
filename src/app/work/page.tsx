@@ -2,6 +2,7 @@ import BlurFade from "@/components/magicui/blur-fade";
 import { CtaButtons } from "@/components/cta-buttons";
 import { Badge } from "@/components/ui/badge";
 import { getCaseStudies } from "@/lib/content";
+import { ogDefaults } from "@/lib/og-metadata";
 import { ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -13,7 +14,13 @@ export const metadata: Metadata = {
   title: "Web & mobile app case studies",
   description,
   alternates: { canonical: "/work" },
-  openGraph: { title: "Case studies", description },
+  openGraph: {
+    ...ogDefaults,
+    title: "Case studies",
+    description,
+    type: "website",
+    url: "/work",
+  },
   twitter: { card: "summary_large_image", title: "Case studies", description },
 };
 

@@ -1,7 +1,8 @@
 import { getCaseStudies } from "@/lib/content";
 import { OG_BRAND, ogSize, renderOgCard } from "@/lib/og-card";
 
-export const alt = `Case study by ${OG_BRAND}`;
+// The alt text is set per case study in page.tsx.
+const footer = `Case study by ${OG_BRAND}`;
 export const size = ogSize;
 export const contentType = "image/png";
 
@@ -27,5 +28,5 @@ export default async function Image({
   const { slug } = await params;
   const study = getCaseStudies().find((s) => s.slug === slug);
   if (!study) return renderOgCard({ title: "Case studies" });
-  return renderOgCard({ ...splitTitle(study.title), footer: alt });
+  return renderOgCard({ ...splitTitle(study.title), footer });
 }

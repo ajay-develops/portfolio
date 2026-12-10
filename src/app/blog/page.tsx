@@ -1,5 +1,6 @@
 import BlurFade from "@/components/magicui/blur-fade";
 import { getPublishedPosts } from "@/lib/content";
+import { ogDefaults } from "@/lib/og-metadata";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { paginate, normalizePage } from "@/lib/pagination";
@@ -14,6 +15,9 @@ export const metadata: Metadata = {
   }),
   description: "Notes from building web and mobile products for clients: architecture, payments, realtime and shipping.",
   openGraph: {
+    ...ogDefaults,
+    type: "website",
+    url: "/blog",
     title: "Blog",
     description: "Notes from building web and mobile products for clients: architecture, payments, realtime and shipping.",
   },

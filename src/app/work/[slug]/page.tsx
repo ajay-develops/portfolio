@@ -2,6 +2,7 @@ import { CtaButtons } from "@/components/cta-buttons";
 import { Badge } from "@/components/ui/badge";
 import { DATA } from "@/data/resume";
 import { getCaseStudies } from "@/lib/content";
+import { ogDefaults, ogImage } from "@/lib/og-metadata";
 import { mdxComponents } from "@/mdx-components";
 import { MDXContent } from "@content-collections/mdx/react";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
@@ -23,21 +24,28 @@ export async function generateMetadata({
   const { slug } = await params;
   const study = getCaseStudies().find((s) => s.slug === slug);
   if (!study) return undefined;
+  const image = ogImage(
+    `/work/${slug}`,
+    `${study.title}. Case study by ${DATA.brand}`,
+  );
 
   return {
     title: study.seoTitle ?? study.title,
     description: study.summary,
     alternates: { canonical: `/work/${slug}` },
     openGraph: {
+      ...ogDefaults,
       title: study.title,
       description: study.summary,
       type: "article",
       url: `${DATA.url}/work/${slug}`,
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: study.title,
       description: study.summary,
+      images: [image],
     },
   };
 }

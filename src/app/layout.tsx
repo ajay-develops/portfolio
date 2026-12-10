@@ -2,6 +2,7 @@ import Navbar from "@/components/navbar";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
+import { ogDefaults } from "@/lib/og-metadata";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
@@ -101,11 +102,10 @@ export const metadata: Metadata = {
   },
   description: DATA.description,
   openGraph: {
+    ...ogDefaults,
     title: siteTitle,
     description: DATA.description,
     url: DATA.url,
-    siteName: `${DATA.name}`,
-    locale: "en_US",
     type: "website",
   },
   robots: {
