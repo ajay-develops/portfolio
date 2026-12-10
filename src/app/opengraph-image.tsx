@@ -3,7 +3,10 @@ import { DATA } from "@/data/resume";
 
 export const runtime = "edge";
 
-export const alt = `${DATA.name}, ${DATA.role}`;
+/** The brand name shown on the image, matching ajaydevelops.in. */
+const BRAND = ["Ajay", "Develops"];
+
+export const alt = `${BRAND.join(" ")}, ${DATA.role}`;
 export const size = {
   width: 1200,
   height: 630,
@@ -20,7 +23,7 @@ const loadFonts = () =>
     ).then((res) => res.arrayBuffer()),
   ]);
 
-/** Link preview for the home page: big name and photo, readable at chat size. */
+/** Link preview for the home page: big brand name and photo, readable at chat size. */
 export default async function Image() {
   const [cabinetGrotesk, clashDisplay] = await loadFonts();
 
@@ -40,16 +43,16 @@ export default async function Image() {
           style={{
             position: "absolute",
             left: 56,
-            top: 48,
+            top: 72,
             display: "flex",
             flexDirection: "column",
             fontFamily: "Clash Display",
-            fontSize: 212,
+            fontSize: 176,
             lineHeight: 0.92,
             letterSpacing: "-0.02em",
           }}
         >
-          {DATA.name.split(" ").map((word) => (
+          {BRAND.map((word) => (
             <div key={word}>{word}</div>
           ))}
         </div>
@@ -68,13 +71,13 @@ export default async function Image() {
         <img
           src={new URL(DATA.avatarUrl, DATA.url).toString()}
           alt=""
-          width={320}
-          height={320}
+          width={256}
+          height={256}
           style={{
             position: "absolute",
             right: 64,
             top: 64,
-            borderRadius: 160,
+            borderRadius: 128,
             border: "6px solid #ffffff",
             objectFit: "cover",
           }}
