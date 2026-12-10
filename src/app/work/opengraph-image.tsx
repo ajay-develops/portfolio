@@ -1,14 +1,14 @@
-import { renderOgCard, ogSize } from "@/lib/og-card";
+import { OG_BRAND, ogSize, renderOgCard } from "@/lib/og-card";
 
 export const runtime = "edge";
-export const alt = "Case studies";
+export const alt = `Case studies by ${OG_BRAND}`;
 export const size = ogSize;
 export const contentType = "image/png";
 
 export default function Image() {
   return renderOgCard({
     title: "Case studies",
-    description:
-      "Web and mobile products I've built for clients: the problem, what I built and the results.",
+    tagline: "Web and mobile products I've built",
+    maxNameSize: 152,
   });
 }

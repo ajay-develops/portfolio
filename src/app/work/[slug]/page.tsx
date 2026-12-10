@@ -33,13 +33,11 @@ export async function generateMetadata({
       description: study.summary,
       type: "article",
       url: `${DATA.url}/work/${slug}`,
-      ...(study.image && { images: [{ url: study.image }] }),
     },
     twitter: {
       card: "summary_large_image",
       title: study.title,
       description: study.summary,
-      ...(study.image && { images: [study.image] }),
     },
   };
 }

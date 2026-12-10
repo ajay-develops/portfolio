@@ -1,11 +1,20 @@
 import { getCaseStudies } from "@/lib/content";
-import { renderOgCard, ogSize } from "@/lib/og-card";
-import { DATA } from "@/data/resume";
+import { OG_BRAND, ogSize, renderOgCard } from "@/lib/og-card";
 
 export const runtime = "edge";
-export const alt = "Case study";
+export const alt = `Case study by ${OG_BRAND}`;
 export const size = ogSize;
 export const contentType = "image/png";
+
+/** Case study titles read "Name: what it is", so the name becomes the big text. */
+function splitTitle(title: string) {
+  const [name, ...rest] = title.split(": ");
+  const tagline = rest.join(": ");
+  return {
+    title: name,
+    tagline: tagline && tagline[0].toUpperCase() + tagline.slice(1),
+  };
+}
 
 export default async function Image({
   params,
@@ -15,9 +24,5 @@ export default async function Image({
   const { slug } = await params;
   const study = getCaseStudies().find((s) => s.slug === slug);
   if (!study) return renderOgCard({ title: "Case studies" });
-  return renderOgCard({
-    title: study.title,
-    description: study.summary,
-    footer: `Case study · ${DATA.name}, ${DATA.role}`,
-  });
+  return renderOgCard({ ...splitTitle(study.title), footer: alt });
 }
