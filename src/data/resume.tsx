@@ -289,7 +289,7 @@ export const DATA = {
       end: "Sep 2026",
       description: `Built and shipped two production platforms end to end: backend, web, and mobile apps.
 
-**Tailorix**, an on-demand tailoring marketplace · *Node.js, Express, MongoDB, React, React Native, Firebase, Razorpay, Stripe* · [case study](/work/tailorix)
+**Tailorix**, an on-demand tailoring marketplace · *Node.js, Express, MongoDB, React, React Native, Firebase, Razorpay* · [case study](/work/tailorix)
 
 Connects customers with local tailors on web, iOS and Android, from booking to doorstep pickup and delivery.
 
@@ -297,7 +297,7 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
 - Tailor marketplace with location-based discovery, favorites and time-limited offers
 - Digital measurement book that stores each customer's measurements per tailor for accurate repeat orders
 - Tiered SaaS subscriptions for tailors (Home Starter / Shop Growth / Boutique Pro) with Razorpay recurring billing, unlocking a digital order register and an in-app fabric store
-- Dual payment gateways (Razorpay + Stripe) with transaction, refund and reconciliation tracking
+- Razorpay payments with transaction, refund and reconciliation tracking
 - Auth via email/password, phone OTP, Google OAuth and MPIN quick login
 - Firebase push notifications and in-app support chat
 - Admin panel with analytics, Excel exports and content management (blog, careers, inquiries)
@@ -329,9 +329,9 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
 - Backend/API (*Payload CMS 3, Next.js 15, MongoDB, Vercel*): REST and GraphQL APIs for solo quizzes with anti-repeat question delivery; 1-vs-1 async duels with automatic scoring; hearts/jokers game economy with regenerating lives; daily fortune wheel and rewarded-video rewards; leaderboards; rank tiers (Student → GastroGenius); cohort-based course/batch enrollment for institutional content; GoHighLevel CRM sync; broadcast email tooling; admin content-management console
 - Mobile app (*Expo/React Native*): registration, login and password reset; solo and head-to-head gameplay; opponent search and invites; answer/reference result views; notifications; profile and settings; leaderboards; hearts/jokers UI; fortune wheel; rewarded-video caching; image upload; deep linking and native sharing; haptics; native iOS/Android UI polish
 
-**Tigrinya Learning App**, a language learning app that teaches the Ge'ez script ("Fidel") used to write Tigrinya through a 35-lesson curriculum of letter tracing, flashcards, word games and daily puzzles. Built as three coordinated pieces:
+**Tigrinya Learning App**, a language learning app that teaches the Ge'ez script ("Fidel") used to write Tigrinya through a 32-lesson curriculum of letter tracing, flashcards, word games and daily puzzles. Built as three coordinated pieces:
 
-- Expo/React Native app with on-device ONNX handwriting recognition, offline-first SQLite progress sync, and XP/streak/badge gamification
+- Expo/React Native app with stroke-by-stroke checking of traced letters, offline-first SQLite progress sync, and XP/streak/badge gamification
 - Next.js + Payload CMS backend with REST/GraphQL APIs, an admin panel and a parent web dashboard
 - Next.js marketing site
 
@@ -463,7 +463,7 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
       active: true,
       outcome: "Live three-sided marketplace (customers, tailors, admin) across web and mobile.",
       description:
-        "On-demand tailoring marketplace with a booking engine covering the full order lifecycle, a digital measurement book for repeat orders, tiered SaaS subscriptions for tailors, and Razorpay + Stripe payments with refund and reconciliation tracking.",
+        "On-demand tailoring marketplace with a booking engine covering the full order lifecycle, a digital measurement book for repeat orders, tiered SaaS subscriptions for tailors, and Razorpay payments with refund and reconciliation tracking.",
       technologies: [
         "Node.js",
         "Express",
@@ -472,7 +472,6 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
         "React Native",
         "Firebase",
         "Razorpay",
-        "Stripe",
       ],
       links: [],
     },
