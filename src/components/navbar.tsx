@@ -17,7 +17,10 @@ export default function Navbar() {
     (item) => item.href !== "/blog" || hasPosts,
   );
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-4 z-30">
+    <nav
+      aria-label="Main"
+      className="pointer-events-none fixed inset-x-0 bottom-4 z-30"
+    >
       <Dock className="z-50 pointer-events-auto relative h-14 p-2 w-fit mx-auto flex gap-2 border bg-card/90 backdrop-blur-3xl shadow-[0_0_10px_3px] shadow-primary/5">
         {navItems.map((item) => {
           const isExternal = item.href.startsWith("http");
@@ -26,6 +29,7 @@ export default function Navbar() {
               <TooltipTrigger asChild>
                 <a
                   href={item.href}
+                  aria-label={item.label}
                   target={isExternal ? "_blank" : undefined}
                   rel={isExternal ? "noopener noreferrer" : undefined}
                 >
@@ -59,6 +63,7 @@ export default function Navbar() {
                 <TooltipTrigger asChild>
                   <a
                     href={social.url}
+                    aria-label={social.name}
                     target={isExternal ? "_blank" : undefined}
                     rel={isExternal ? "noopener noreferrer" : undefined}
                   >
@@ -98,6 +103,6 @@ export default function Navbar() {
           </TooltipContent>
         </Tooltip>
       </Dock>
-    </div>
+    </nav>
   );
 }

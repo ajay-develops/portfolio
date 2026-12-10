@@ -11,8 +11,11 @@ export default function ProcessSection() {
       </BlurFade>
       <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {DATA.process.map((step, id) => (
-          <BlurFade key={step.title} delay={BLUR_FADE_DELAY * 2 + id * 0.05}>
-            <li className="flex h-full gap-4 rounded-xl border border-border p-5">
+          <li key={step.title}>
+            <BlurFade
+              delay={BLUR_FADE_DELAY * 2 + id * 0.05}
+              className="flex h-full gap-4 rounded-xl border border-border p-5"
+            >
               <span className="font-mono text-sm tabular-nums text-muted-foreground">
                 {String(id + 1).padStart(2, "0")}
               </span>
@@ -22,8 +25,8 @@ export default function ProcessSection() {
                   {step.description}
                 </p>
               </div>
-            </li>
-          </BlurFade>
+            </BlurFade>
+          </li>
         ))}
       </ol>
     </div>

@@ -39,16 +39,25 @@ const AccordionTrigger = React.forwardRef<
 ))
 AccordionTrigger.displayName = AccordionPrimitive.Trigger.displayName
 
+/**
+ * Closed content stays in the HTML (forceMount) so search engines and AI crawlers can read it.
+ * The height animates on an inner grid because Radix turns off transitions on Content itself.
+ */
 const AccordionContent = React.forwardRef<
   React.ElementRef<typeof AccordionPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Content>
 >(({ className, children, ...props }, ref) => (
   <AccordionPrimitive.Content
     ref={ref}
-    className="overflow-hidden text-sm data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
+    forceMount
+    className="group/content text-sm"
     {...props}
   >
-    <div className={cn("pb-4 pt-0", className)}>{children}</div>
+    <div className="grid transition-[grid-template-rows,visibility] duration-200 ease-out motion-reduce:transition-none group-data-[state=open]/content:grid-rows-[1fr] group-data-[state=closed]/content:grid-rows-[0fr] group-data-[state=closed]/content:invisible">
+      <div className="min-h-0 overflow-hidden">
+        <div className={cn("pb-4 pt-0", className)}>{children}</div>
+      </div>
+    </div>
   </AccordionPrimitive.Content>
 ))
 AccordionContent.displayName = AccordionPrimitive.Content.displayName

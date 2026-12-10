@@ -9,7 +9,8 @@ import "./globals.css";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 import { Analytics } from "@vercel/analytics/next";
 
-const siteTitle = `${DATA.name} — ${DATA.role}`;
+const siteTitle = DATA.seoTitle;
+const currentJob = DATA.work[0];
 
 // Structured data so search engines understand who this is and what's offered.
 const jsonLd = JSON.stringify({
@@ -19,7 +20,19 @@ const jsonLd = JSON.stringify({
       "@type": "Person",
       "@id": `${DATA.url}/#person`,
       name: DATA.name,
+      alternateName: DATA.brand,
       jobTitle: DATA.role,
+      worksFor: {
+        "@type": "Organization",
+        name: currentJob.company,
+        url: currentJob.href,
+      },
+      alumniOf: DATA.education.map(({ school, href }) => ({
+        "@type": "CollegeOrUniversity",
+        name: school,
+        url: href,
+      })),
+      knowsAbout: DATA.skills.map((skill) => skill.name),
       url: DATA.url,
       image: `${DATA.url}${DATA.avatarUrl}`,
       email: `mailto:${DATA.contact.email}`,
@@ -33,13 +46,37 @@ const jsonLd = JSON.stringify({
         .filter((url) => url.startsWith("http")),
     },
     {
-      "@type": "ProfessionalService",
-      name: siteTitle,
+      "@type": "WebSite",
+      "@id": `${DATA.url}/#website`,
+      name: DATA.brand,
+      alternateName: DATA.name,
       url: DATA.url,
+      publisher: { "@id": `${DATA.url}/#person` },
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${DATA.url}/#service`,
+      name: DATA.brand,
+      url: DATA.url,
+      image: `${DATA.url}/opengraph-image`,
+      email: `mailto:${DATA.contact.email}`,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Chandigarh",
+        addressCountry: "IN",
+      },
       founder: { "@id": `${DATA.url}/#person` },
       areaServed: "Worldwide",
       description: DATA.description,
       priceRange: `From $${DATA.pricing.hourlyRateUsd}/hour`,
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Services",
+        itemListElement: DATA.services.map(({ title, description }) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: title, description },
+        })),
+      },
     },
   ],
 }).replace(/</g, "\\u003c");

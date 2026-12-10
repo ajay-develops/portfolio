@@ -1,10 +1,13 @@
 import { getCaseStudies } from "@/lib/content";
 import { OG_BRAND, ogSize, renderOgCard } from "@/lib/og-card";
 
-export const runtime = "edge";
 export const alt = `Case study by ${OG_BRAND}`;
 export const size = ogSize;
 export const contentType = "image/png";
+
+export function generateStaticParams() {
+  return getCaseStudies().map((study) => ({ slug: study.slug }));
+}
 
 /** Case study titles read "Name: what it is", so the name becomes the big text. */
 function splitTitle(title: string) {

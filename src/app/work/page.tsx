@@ -10,7 +10,7 @@ const description =
   "Case studies of web and mobile products I've built: the problem, what I built and the result.";
 
 export const metadata: Metadata = {
-  title: "Case studies",
+  title: "Web & mobile app case studies",
   description,
   alternates: { canonical: "/work" },
   openGraph: { title: "Case studies", description },
@@ -23,7 +23,7 @@ export default function WorkPage() {
   const caseStudies = getCaseStudies();
 
   return (
-    <section id="work" className="flex flex-col gap-10">
+    <main id="work" className="flex flex-col gap-10">
       <BlurFade delay={BLUR_FADE_DELAY}>
         <h1 className="text-2xl font-semibold tracking-tight mb-2">
           Case studies
@@ -77,6 +77,6 @@ export default function WorkPage() {
           <CtaButtons location="work-index" />
         </div>
       </BlurFade>
-    </section>
+    </main>
   );
 }

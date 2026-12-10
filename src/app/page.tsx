@@ -1,12 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
 import BlurFade from "@/components/magicui/blur-fade";
-import BlurFadeText from "@/components/magicui/blur-fade-text";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { DATA } from "@/data/resume";
 import Link from "next/link";
 import Markdown from "react-markdown";
 import ContactSection from "@/components/section/contact-section";
 import ServicesSection from "@/components/section/services-section";
+import FaqSection from "@/components/section/faq-section";
 import ProcessSection from "@/components/section/process-section";
 import TestimonialsSection from "@/components/section/testimonials-section";
 import { AvailabilityBadge, CtaButtons } from "@/components/cta-buttons";
@@ -21,48 +20,38 @@ export const metadata: Metadata = {
 
 const BLUR_FADE_DELAY = 0.04;
 
+const [firstName, ...otherNames] = DATA.name.split(" ");
+const lastName = otherNames.join(" ");
+
 export default function Page() {
   return (
     <main className="min-h-dvh flex flex-col gap-14 relative">
+      {/* No fade-in here: the hero must be visible before JavaScript loads. */}
       <section id="hero">
         <div className="mx-auto w-full max-w-2xl space-y-8">
           <div className="gap-2 gap-y-6 flex flex-col md:flex-row justify-between">
             <div className="gap-3 flex flex-col order-2 md:order-1">
-              <BlurFade delay={BLUR_FADE_DELAY}>
+              <div>
                 <AvailabilityBadge />
-              </BlurFade>
-              <BlurFadeText
-                delay={BLUR_FADE_DELAY}
-                className="text-3xl font-semibold tracking-tighter sm:text-4xl lg:text-5xl"
-                yOffset={8}
-                as="h1"
-                text={`Hi, I'm ${DATA.name.split(" ")[0]}`}
-                srOnlySuffix={` ${DATA.name.split(" ").slice(1).join(" ")}`}
-              />
-              <BlurFadeText
-                className="font-medium md:text-lg lg:text-xl"
-                delay={BLUR_FADE_DELAY}
-                text={DATA.role}
-              />
-              <BlurFadeText
-                className="text-muted-foreground max-w-[600px] md:text-lg lg:text-xl"
-                delay={BLUR_FADE_DELAY}
-                text={DATA.description}
-              />
-              <BlurFade delay={BLUR_FADE_DELAY * 2}>
-                <CtaButtons location="hero" className="mt-2" />
-              </BlurFade>
+              </div>
+              <h1 className="text-3xl font-semibold tracking-tighter sm:text-4xl lg:text-5xl">
+                Hi, I&apos;m {firstName}
+                <span className="sr-only"> {lastName}</span>
+              </h1>
+              <p className="font-medium md:text-lg lg:text-xl">{DATA.role}</p>
+              <p className="text-muted-foreground max-w-[600px] md:text-lg lg:text-xl">
+                {DATA.description}
+              </p>
+              <CtaButtons location="hero" className="mt-2" />
             </div>
-            <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2">
-              <Avatar className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted">
-                <AvatarImage
-                  alt={DATA.name}
-                  src={DATA.heroAvatarUrl}
-                  className="scale-x-[-1] md:scale-x-100"
-                />
-                <AvatarFallback>{DATA.initials}</AvatarFallback>
-              </Avatar>
-            </BlurFade>
+            <img
+              src={DATA.heroAvatarUrl}
+              alt={DATA.name}
+              width={320}
+              height={320}
+              fetchPriority="high"
+              className="order-1 md:order-2 size-24 md:size-32 shrink-0 object-cover border rounded-full shadow-lg ring-4 ring-muted scale-x-[-1] md:scale-x-100"
+            />
           </div>
         </div>
       </section>
@@ -159,6 +148,9 @@ export default function Page() {
                       <img
                         src={education.logoUrl}
                         alt={education.school}
+                        width={120}
+                        height={120}
+                        loading="lazy"
                         className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border overflow-hidden object-contain flex-none"
                       />
                     ) : (
@@ -187,6 +179,9 @@ export default function Page() {
             ))}
           </div>
         </div>
+      </section>
+      <section id="faq">
+        <FaqSection />
       </section>
       <section id="contact">
         <BlurFade delay={BLUR_FADE_DELAY * 16}>

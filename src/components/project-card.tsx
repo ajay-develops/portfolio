@@ -117,9 +117,10 @@ export function ProjectCard({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
+                className="inline-flex"
               >
                 <Badge
-                  className="flex items-center gap-1.5 text-xs bg-black text-white hover:bg-black/90"
+                  className="flex h-6 items-center gap-1.5 text-xs bg-black text-white hover:bg-black/90"
                   variant="default"
                 >
                   {link.icon}

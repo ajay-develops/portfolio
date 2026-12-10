@@ -1,7 +1,6 @@
 import { DATA } from "@/data/resume";
 import { OG_BRAND, ogSize, renderOgFrame } from "@/lib/og-card";
 
-export const runtime = "edge";
 export const alt = `${OG_BRAND}, ${DATA.role}`;
 export const size = ogSize;
 export const contentType = "image/png";

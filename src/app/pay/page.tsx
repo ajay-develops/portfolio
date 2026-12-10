@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Pay an invoice",
   description: `Invoice payment information for ${DATA.name}.`,
   alternates: { canonical: "https://pay.ajaydevelops.in" },
+  robots: { index: false, follow: true },
 };
 
 export default function PayPage() {

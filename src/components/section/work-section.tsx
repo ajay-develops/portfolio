@@ -45,6 +45,7 @@ function LogoImage({
         <img
           src={src}
           alt={alt}
+          loading="lazy"
           className="size-full object-cover"
           onError={() => setImageError(true)}
         />
@@ -57,6 +58,7 @@ function LogoImage({
       <img
         src={src}
         alt={alt}
+        loading="lazy"
         className="size-full object-contain"
         style={zoom === 1 ? undefined : { transform: `scale(${zoom})` }}
         onError={() => setImageError(true)}

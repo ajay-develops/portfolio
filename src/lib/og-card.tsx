@@ -1,26 +1,31 @@
 import { DATA } from "@/data/resume";
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import type { ReactNode } from "react";
 
 /** Shared look of every Open Graph image: white text and a round photo on near-black. */
 export const ogSize = { width: 1200, height: 630 };
 
 /** The brand name shown on the images, matching ajaydevelops.in. */
-export const OG_BRAND = "Ajay Develops";
+export const OG_BRAND = DATA.brand;
 
-const loadFonts = () =>
-  Promise.all([
-    fetch(
-      new URL("../../public/fonts/CabinetGrotesk-Medium.ttf", import.meta.url),
-    ).then((res) => res.arrayBuffer()),
-    fetch(
-      new URL("../../public/fonts/ClashDisplay-Semibold.ttf", import.meta.url),
-    ).then((res) => res.arrayBuffer()),
+const loadAssets = async () => {
+  const [cabinetGrotesk, clashDisplay, photo] = await Promise.all([
+    readFile(join(process.cwd(), "public/fonts/CabinetGrotesk-Medium.ttf")),
+    readFile(join(process.cwd(), "public/fonts/ClashDisplay-Semibold.ttf")),
+    readFile(join(process.cwd(), "public/my-profile.png")),
   ]);
+  return {
+    cabinetGrotesk,
+    clashDisplay,
+    photo: `data:image/png;base64,${photo.toString("base64")}`,
+  };
+};
 
 /** Renders `children` on the shared background, with the photo top-right (from x=880 to y=320). */
 export async function renderOgFrame(children: ReactNode) {
-  const [cabinetGrotesk, clashDisplay] = await loadFonts();
+  const { cabinetGrotesk, clashDisplay, photo } = await loadAssets();
 
   return new ImageResponse(
     (
@@ -38,7 +43,7 @@ export async function renderOgFrame(children: ReactNode) {
         {children}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={new URL(DATA.avatarUrl, DATA.url).toString()}
+          src={photo}
           alt=""
           width={256}
           height={256}

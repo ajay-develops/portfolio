@@ -36,6 +36,8 @@ const caseStudies = defineCollection({
     include: "**/*.mdx",
     schema: z.object({
         title: z.string(),
+        /** Shorter title for search results; keep it under about 47 characters. */
+        seoTitle: z.string().optional(),
         client: z.string(),
         summary: z.string(),
         publishedAt: z.string(),

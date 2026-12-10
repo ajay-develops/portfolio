@@ -51,8 +51,12 @@ export type Testimonial = {
 export const DATA = {
   name: "Ajay Kumar",
   initials: "AK",
+  /** Brand name, matching the domain. */
+  brand: "Ajay Develops",
   url: "https://ajaydevelops.in",
   role: "Senior Software Engineer",
+  /** Browser tab and search result title: says what clients search for, not the job title. */
+  seoTitle: "Ajay Kumar — Web & Mobile App Developer for Startups",
   location: "Chandigarh, IN",
   locationLink: "https://maps.app.goo.gl/HcqYAkLxNMNQoWHP8",
   description:
@@ -129,6 +133,44 @@ export const DATA = {
       title: "Launch & support",
       description:
         "Deployment, app store submission and handover, with support after launch.",
+    },
+  ],
+  // Answers must stay true to services, pricing and process above; also published as FAQPage JSON-LD.
+  faq: [
+    {
+      question: "How much does it cost to hire you?",
+      answer:
+        "Rates start at $25 an hour. For a well-defined project I can give you a fixed-price quote, and for ongoing work we can agree a monthly retainer.",
+    },
+    {
+      question: "How long will my project take?",
+      answer:
+        "It depends on the scope. After a free 30-minute call, you get a written proposal with milestones, a timeline and the cost before any work starts. During the build, you see working software every week.",
+    },
+    {
+      question: "Can you build both the web app and the mobile app?",
+      answer:
+        "Yes. I build the backend, the web app and the iOS and Android apps, so you deal with one developer for the whole product. Mobile apps are built with React Native and Expo, and I handle App Store and Play Store submission.",
+    },
+    {
+      question: "Can you add payments or subscriptions to my product?",
+      answer:
+        "Yes. I set up Stripe for international customers and Razorpay for Indian customers, including tiered plans, paywalls, refunds and reconciliation.",
+    },
+    {
+      question: "What technologies do you use?",
+      answer:
+        "Mostly Next.js, React and TypeScript for the web, React Native and Expo for mobile, and Node.js with Postgres or MongoDB for the backend. For sites your team edits, I use a CMS such as Payload, Prismic or Sanity.",
+    },
+    {
+      question: "Where are you based, and do you work with clients abroad?",
+      answer:
+        "I'm based in Chandigarh, India, and work remotely with clients worldwide. Past work includes apps for WebFactory.Digital in Málaga, Spain.",
+    },
+    {
+      question: "What happens after launch?",
+      answer:
+        "I deploy the product, submit the apps to the stores, hand everything over and support you after launch. If you need regular changes, a monthly retainer covers them.",
     },
   ],
   testimonialsSummary: {
@@ -221,31 +263,32 @@ export const DATA = {
   ],
   contact: {
     email: "ajaydevelops38@gmail.com",
+    // Link straight to each profile: link shorteners block crawlers, which breaks `sameAs` in the JSON-LD.
     social: {
       GitHub: {
         name: "GitHub",
-        url: "https://dub.sh/github-ajay",
+        url: "https://github.com/ajay-develops",
         icon: Icons.github,
         navbar: true,
       },
 
       LinkedIn: {
         name: "LinkedIn",
-        url: "https://dub.sh/linkedin-ajay",
+        url: "https://www.linkedin.com/in/ajay-develops",
         icon: Icons.linkedin,
 
         navbar: true,
       },
       X: {
         name: "X",
-        url: "https://dub.sh/twitter-ajay",
+        url: "https://x.com/ajay_develops",
         icon: Icons.x,
 
         navbar: true,
       },
-      Youtube: {
-        name: "Youtube",
-        url: "https://dub.sh/youtube-ajay",
+      YouTube: {
+        name: "YouTube",
+        url: "https://www.youtube.com/@AjayDevelops",
         icon: Icons.youtube,
         navbar: true,
       },
@@ -284,7 +327,7 @@ export const DATA = {
       type: "Full-time · Remote",
       location: "Panchkula, Haryana, India",
       title: "Software Developer",
-      logoUrl: "/tailorix.png",
+      logoUrl: "/tailorix.webp",
       start: "Aug 2025",
       end: "Sep 2026",
       description: `Built and shipped two production platforms end to end: backend, web, and mobile apps.
@@ -396,7 +439,7 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
       type: "Full-time",
       location: "Punjab, India",
       title: "Software Intern",
-      logoUrl: "/talentelgia.png",
+      logoUrl: "/talentelgia.webp",
       // Logo is a bare symbol: drawn on `background`; `zoom` makes up for empty space in the image.
       logoMark: { background: "#ffffff", zoom: 1.4 },
       start: "Feb 2022",
@@ -409,7 +452,7 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
       school: "Modi Institute of Technology, Kota, RJ, IN",
       href: "https://mitkota.com",
       degree: "Bachelor's Degree of Computer Science Engineering (CSE)",
-      logoUrl: "/mit.png",
+      logoUrl: "/mit.webp",
       start: "2018",
       end: "2024",
     },
@@ -738,7 +781,7 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
       title: "Logopsi Estudios Ed Tech WebApp",
       categories: ["web-app"],
       image: "/projects/logopsi-estudios.webp",
-      href: "https://app.logopsiestudios.com",
+      // No links: app.logopsiestudios.com was offline in Dec 2026.
       dates: "Jan 2025 - March 2025",
       active: true,
       description:
@@ -756,13 +799,7 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
         "Stripe",
         "Vercel",
       ],
-      links: [
-        {
-          type: "Website",
-          href: "https://app.logopsiestudios.com",
-          icon: <Icons.globe className="size-3" />,
-        },
-      ],
+      links: [],
     },
     {
       title: "NextGenPayment Website & Marketing",

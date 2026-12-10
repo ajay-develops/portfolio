@@ -25,7 +25,7 @@ export async function generateMetadata({
   if (!study) return undefined;
 
   return {
-    title: study.title,
+    title: study.seoTitle ?? study.title,
     description: study.summary,
     alternates: { canonical: `/work/${slug}` },
     openGraph: {
@@ -63,11 +63,18 @@ export default async function CaseStudyPage({
     description: study.summary,
     url: `${DATA.url}/work/${slug}`,
     datePublished: study.publishedAt,
-    author: { "@type": "Person", name: DATA.name, url: DATA.url },
+    image: `${DATA.url}/work/${slug}/opengraph-image`,
+    keywords: study.stack.join(", "),
+    author: {
+      "@type": "Person",
+      "@id": `${DATA.url}/#person`,
+      name: DATA.name,
+      url: DATA.url,
+    },
   }).replace(/</g, "\\u003c");
 
   return (
-    <section id="case-study">
+    <main id="case-study">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd }}
@@ -172,6 +179,6 @@ export default async function CaseStudyPage({
           <div className="hidden sm:block flex-1" />
         )}
       </nav>
-    </section>
+    </main>
   );
 }

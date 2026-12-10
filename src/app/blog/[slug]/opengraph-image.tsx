@@ -1,7 +1,6 @@
 import { getPublishedPosts, postSlug } from "@/lib/content";
 import { OG_BRAND, ogSize, renderOgCard } from "@/lib/og-card";
 
-export const runtime = "edge";
 export const alt = `Blog by ${OG_BRAND}`;
 export const size = ogSize;
 export const contentType = "image/png";
