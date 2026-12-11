@@ -606,6 +606,32 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
       ],
     },
     {
+      title: "Lighting Site Template",
+      categories: ["website"],
+      image: "/projects/lighting-site-template.webp",
+      href: "https://lighting.ajaydevelops.in",
+      dates: "Dec 2026",
+      active: true,
+      outcome: "A lighting brand gets a full website by rewriting one content file, and its visitors can try the lights in real rooms before they enquire.",
+      description:
+        "A website template for architectural lighting brands, shown with an invented demo brand. A room lights up as you scroll, a dial switches colour temperature, and a three.js light studio lets visitors place, aim and dim lights in four rooms. Every name, colour and line of copy comes from one checked content file, and enquiries open WhatsApp with the message filled in.",
+      technologies: [
+        "Astro",
+        "TypeScript",
+        "three.js",
+        "GSAP",
+        "Lenis",
+        "Vercel",
+      ],
+      links: [
+        {
+          type: "Website",
+          href: "https://lighting.ajaydevelops.in",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+    },
+    {
       title: "Mohali Estates",
       categories: ["website"],
       image: "/projects/mohali-estates.webp",
