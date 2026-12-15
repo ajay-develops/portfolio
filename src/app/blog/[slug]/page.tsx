@@ -1,3 +1,4 @@
+import { CtaButtons } from "@/components/cta-buttons";
 import { getPublishedPosts } from "@/lib/content";
 import { ogDefaults, ogImage } from "@/lib/og-metadata";
 import { formatDate } from "@/lib/utils";
@@ -36,6 +37,7 @@ export async function generateMetadata({
   let {
     title,
     publishedAt: publishedTime,
+    updatedAt: modifiedTime,
     summary: description,
     image,
   } = post;
@@ -54,6 +56,7 @@ export async function generateMetadata({
       description,
       type: "article",
       publishedTime,
+      modifiedTime,
       url: `${DATA.url}/blog/${slug}`,
       images: [previewImage],
     },
@@ -95,7 +98,7 @@ export default async function Blog({
     "@type": "BlogPosting",
     headline: post.title,
     datePublished: post.publishedAt,
-    dateModified: post.publishedAt,
+    dateModified: post.updatedAt ?? post.publishedAt,
     description: post.summary,
     image: post.image
       ? `${DATA.url}${post.image}`
@@ -130,6 +133,7 @@ export default async function Blog({
         </h1>
         <p className="text-sm text-muted-foreground">
           {formatDate(post.publishedAt)}
+          {post.updatedAt && ` · Updated ${formatDate(post.updatedAt)}`}
         </p>
       </div>
       <div className="my-6 flex w-full items-center">
@@ -147,7 +151,15 @@ export default async function Blog({
         <MDXContent code={post.mdx} components={mdxComponents} />
       </article>
 
-      <nav className="mt-12 pt-8 max-w-2xl">
+      <div className="mt-12 flex flex-col gap-4 rounded-xl border border-border p-6">
+        <h2 className="font-semibold text-lg">Working on something similar?</h2>
+        <p className="text-sm text-muted-foreground">
+          Book a free 30-minute call and tell me about your project.
+        </p>
+        <CtaButtons location={`blog:${slug}`} />
+      </div>
+
+      <nav className="mt-8 max-w-2xl">
         <div className="flex flex-col sm:flex-row justify-between gap-4">
           {previousPost ? (
             <Link

@@ -1,6 +1,7 @@
 import BlurFade from "@/components/magicui/blur-fade";
 import { getPublishedPosts } from "@/lib/content";
 import { ogDefaults } from "@/lib/og-metadata";
+import { formatDate } from "@/lib/utils";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { paginate, normalizePage } from "@/lib/pagination";
@@ -50,7 +51,7 @@ export default async function BlogPage({
   return (
     <main id="blog">
       <BlurFade delay={BLUR_FADE_DELAY}>
-        <h1 className="text-2xl font-semibold tracking-tight mb-2">Blog <span className="ml-1 bg-card border border-border rounded-md px-2 py-1 text-muted-foreground text-sm">{sortedPosts.length} posts</span></h1>
+        <h1 className="text-2xl font-semibold tracking-tight mb-2">Blog <span className="ml-1 bg-card border border-border rounded-md px-2 py-1 text-muted-foreground text-sm">{sortedPosts.length} {sortedPosts.length === 1 ? "post" : "posts"}</span></h1>
         <p className="text-sm text-muted-foreground mb-8">
           Notes from building web and mobile products for clients: what worked, what broke, and how I fixed it.
         </p>
@@ -82,8 +83,11 @@ export default async function BlogPage({
                             />
                           </span>
                         </p>
+                        <p className="text-sm text-muted-foreground leading-relaxed">
+                          {post.summary}
+                        </p>
                         <p className="text-xs text-muted-foreground">
-                          {post.publishedAt}
+                          {formatDate(post.publishedAt)}
                         </p>
                       </div>
                     </Link>

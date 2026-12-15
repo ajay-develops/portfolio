@@ -1,13 +1,10 @@
 ---
 title: "Changing your API without breaking apps already on people's phones"
-publishedAt: "2026-12-07"
+publishedAt: "2026-12-15"
 summary: "How I kept already-published Android APKs working on Barbo while the API changed underneath them, using versioned legacy route aliases."
-draft: true
 ---
 
-{/* TODO(Ajay): draft for you to edit. Swap the simplified example for real (non-secret) route names if you like, and add how many old versions you were supporting. */}
-
-On the web, you deploy and every user gets the new version on their next page load. Mobile apps don't work like that. On [Barbo](https://barbo.in), a salon booking platform, plenty of people keep using whatever APK they installed months ago. Any API change that breaks an old app version breaks it for real customers, and you can't push a fix to them.
+On the web, you deploy and every user gets the new version on their next page load. Mobile apps don't work like that. On [Barbo](https://barbo.in), a salon booking platform, not every Android user updates, so some keep using whatever APK they first installed. Any API change that breaks an old app version breaks it for real customers, and you can't push a fix to them.
 
 ## The approach: versioned legacy route aliases
 
