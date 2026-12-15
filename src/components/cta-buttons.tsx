@@ -11,7 +11,7 @@ const base =
 
 function trackCtaClick(action: "book_call" | "whatsapp", location: string) {
   track("cta_click", { action, location });
-  // Google Analytics is only loaded on the live site (see the root layout).
+  // Google Analytics only loads on the live site, once the visitor accepts cookies.
   if ("dataLayer" in window) {
     sendGAEvent("event", "cta_click", { action, location });
   }

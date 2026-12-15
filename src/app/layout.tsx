@@ -1,3 +1,4 @@
+import { CookieConsent } from "@/components/cookie-consent";
 import Navbar from "@/components/navbar";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -8,7 +9,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
-import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
 
 const siteTitle = DATA.seoTitle;
@@ -162,6 +162,7 @@ export default function RootLayout({
             </div>
             <div className="relative z-10 max-w-2xl mx-auto py-12 pb-24 sm:py-24 px-6">
               {children}
+              {isLiveSite && <CookieConsent />}
             </div>
             <Navbar />
             <script
@@ -169,7 +170,6 @@ export default function RootLayout({
               dangerouslySetInnerHTML={{ __html: jsonLd }}
             />
             <Analytics />
-            {isLiveSite && <GoogleAnalytics gaId={DATA.gaMeasurementId} />}
           </TooltipProvider>
         </ThemeProvider>
       </body>
