@@ -6,6 +6,8 @@ summary: "How I kept already-published Android APKs working on Barbo while the A
 
 On the web, you deploy and every user gets the new version on their next page load. Mobile apps don't work like that. On [Barbo](https://barbo.in), a salon booking platform, not every Android user updates, so some keep using whatever APK they first installed. Any API change that breaks an old app version breaks it for real customers, and you can't push a fix to them.
 
+<MediaContainer src="/blog/old-apps-new-api.webp" alt="Diagram: a new app connects straight to one API, while an old app reaches the same API through an adapter" className="h-auto! aspect-[4/5] max-w-md mx-auto my-8" />
+
 ## The approach: versioned legacy route aliases
 
 When the API needed to change, I didn't edit the routes old apps were calling. Instead:
