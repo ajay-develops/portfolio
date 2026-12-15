@@ -69,7 +69,7 @@ export const DATA = {
   description:
     "I build web and mobile apps for startups and growing businesses — from first idea to live on the web, App Store and Play Store.",
   summary:
-    "I'm a Senior Software Engineer at SpotX CMS with nearly five years of experience building production software. Before that I built web and mobile products at product companies, agencies and as a freelancer: healthcare analytics, payments, marketplaces and e-commerce. I take products end to end: backend, web app, mobile app, payments and deployment. Recent work includes [Barbo](https://barbo.in), a salon booking platform serving real salons in 12 Indian languages, and Tailorix, a three-sided tailoring marketplace on web and mobile.",
+    "I'm a Senior Software Engineer at SpotX CMS with nearly five years of experience building production software. Before that I built web and mobile products at product companies, agencies and as a freelancer: healthcare analytics, payments, marketplaces and e-commerce. I take products end to end: backend, web app, mobile app, payments and deployment. Recent work includes [Barbo](https://barbo.in), a salon booking platform in 12 Indian languages, and Tailorix, a tailoring marketplace with 3,000 tailors and 10,000 orders.",
   availability: {
     open: true,
     note: "Available for new projects",
@@ -335,7 +335,7 @@ export const DATA = {
     },
     {
       company: "Tailorix",
-      href: "",
+      href: "https://tailorix.in",
       badges: [],
       type: "Full-time · Remote",
       location: "Panchkula, Haryana, India",
@@ -358,7 +358,7 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
 - Firebase push notifications and in-app support chat
 - Admin panel with analytics, Excel exports and content management (blog, careers, inquiries)
 
-**Result:** live three-sided marketplace (customers, tailors, admin) across web and mobile.
+**Result:** 3,000 tailors (2,500 paying), 10,000 orders across 4 cities and 15,000 app installs.
 
 **Barbo**, a local salon discovery and booking platform · *Node.js, Express, MongoDB, React, Expo/React Native, Razorpay* · [case study](/work/barbo)
 
@@ -368,7 +368,7 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
 - Marketing attribution engine tracking Instagram, WhatsApp, Google and Facebook referral sources for the growth dashboard
 - Kept already-published Android APKs working through API changes using versioned legacy route aliases
 
-**Result:** live at [barbo.in](https://barbo.in), serving real salons and customers, with support for 12 Indian languages.`,
+**Result:** live at [barbo.in](https://barbo.in), with 20 salons (10 paying), 100 bookings and support for 12 Indian languages.`,
     },
     {
       company: "WebFactory.Digital",
@@ -569,9 +569,9 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
       featured: true,
       dates: "2025 - Present",
       active: true,
-      outcome: "Live at barbo.in, serving real salons and customers in 12 Indian languages.",
+      outcome: "20 salons on board, half of them paying, in 12 Indian languages.",
       description:
-        "Salon discovery and booking platform for India, on web and Android. Passwordless OTP login where one mobile number works as both customer and salon owner, a tiered subscription paywall on Razorpay, and a marketing attribution engine tracking Instagram, WhatsApp, Google and Facebook referrals.",
+        "Salon discovery and booking platform for India, on web, Android and iOS. Passwordless OTP login where one mobile number works as both customer and salon owner, a tiered subscription paywall on Razorpay, and a marketing attribution engine tracking Instagram, WhatsApp, Google and Facebook referrals.",
       technologies: [
         "Node.js",
         "Express",
@@ -593,12 +593,12 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
       title: "Tailorix",
       categories: ["mobile", "web-app"],
       image: "/projects/tailorix.webp",
-      href: "/work/tailorix",
+      href: "https://tailorix.in",
       caseStudy: "tailorix",
       featured: true,
       dates: "2025 - Present",
       active: true,
-      outcome: "Live three-sided marketplace (customers, tailors, admin) across web and mobile.",
+      outcome: "3,000 tailors, 10,000 orders across 4 cities and 15,000 app installs.",
       description:
         "On-demand tailoring marketplace with a booking engine covering the full order lifecycle, a digital measurement book for repeat orders, tiered SaaS subscriptions for tailors, and Razorpay payments with refund and reconciliation tracking.",
       technologies: [
@@ -610,7 +610,13 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
         "Firebase",
         "Razorpay",
       ],
-      links: [],
+      links: [
+        {
+          type: "Website",
+          href: "https://tailorix.in",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
     },
     {
       title: "ZyraSound",
@@ -1039,6 +1045,7 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
       href: "https://app.scale-analytics.com",
       dates: "Mar 2024 - Jan 2025",
       active: true,
+      outcome: "Used by 20 healthcare organisations, each saving 1,000+ hours of reporting a year.",
       description:
         "End-to-end architected, developed, and deployed a secure, enterprise-grade data analytics portal utilized by healthcare organizations to gain insights from their data. Engineered a seamless pipeline integrating a custom full-stack backend with Microsoft PowerBI to display secure, interactive dashboards and real-time complex metrics visualization in the app.",
       technologies: [
