@@ -9,6 +9,8 @@ import FaqSection from "@/components/section/faq-section";
 import ProcessSection from "@/components/section/process-section";
 import TestimonialsSection from "@/components/section/testimonials-section";
 import { AvailabilityBadge, CtaButtons } from "@/components/cta-buttons";
+import CertificationsSection from "@/components/section/certifications-section";
+import OpenSourceSection from "@/components/section/open-source-section";
 import ProjectsSection from "@/components/section/projects-section";
 import WorkSection from "@/components/section/work-section";
 import { ArrowUpRight } from "lucide-react";
@@ -64,6 +66,9 @@ export default function Page() {
         <BlurFade delay={BLUR_FADE_DELAY * 11}>
           <ProjectsSection />
         </BlurFade>
+      </section>
+      <section id="open-source">
+        <OpenSourceSection />
       </section>
       <TestimonialsSection />
       <section id="process">
@@ -179,6 +184,9 @@ export default function Page() {
             ))}
           </div>
         </div>
+      </section>
+      <section id="certifications">
+        <CertificationsSection />
       </section>
       <section id="faq">
         <FaqSection />

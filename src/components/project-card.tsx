@@ -17,7 +17,7 @@ function getMediaUrl(url?: string) {
 function MediaPlaceholder({ title }: { title: string }) {
   return (
     <div className="flex w-full aspect-[16/10] items-center justify-center bg-linear-to-br from-muted via-background to-muted">
-      <span className="text-3xl font-semibold tracking-tighter text-foreground/80">
+      <span className="px-6 text-center text-3xl font-semibold tracking-tighter text-foreground/80">
         {title}
       </span>
     </div>

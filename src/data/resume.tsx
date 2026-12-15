@@ -2,11 +2,15 @@ import { Icons } from "@/components/icons";
 import {
   BotIcon,
   BriefcaseIcon,
+  ContactIcon,
   CreditCardIcon,
+  FilePenLineIcon,
   FlameIcon,
   GlobeIcon,
   HomeIcon,
+  KeyRoundIcon,
   LayoutTemplateIcon,
+  MegaphoneIcon,
   NotebookIcon,
   SmartphoneIcon,
   WorkflowIcon,
@@ -14,9 +18,12 @@ import {
 import { ReactLight } from "@/components/ui/svgs/reactLight";
 import {
   Azure,
+  Chrome,
   GoogleCloud,
   GraphQL,
+  Kubernetes,
   MongoDB,
+  Redis,
   TailwindCSS,
 } from "developer-icons";
 import { NextjsIconDark } from "@/components/ui/svgs/nextjsIconDark";
@@ -237,6 +244,7 @@ export const DATA = {
     { name: "Next.js", icon: NextjsIconDark, group: "Frontend" },
     { name: "Typescript", icon: Typescript, group: "Frontend" },
     { name: "Tailwind CSS", icon: TailwindCSS, group: "Frontend" },
+    { name: "Chrome extensions", icon: Chrome, group: "Frontend" },
     { name: "React Native", icon: ReactLight, group: "Mobile" },
     { name: "Expo", icon: Expo, group: "Mobile" },
     { name: "Firebase", icon: FlameIcon, group: "Mobile" },
@@ -245,12 +253,17 @@ export const DATA = {
     { name: "GraphQL", icon: GraphQL, group: "Backend & data" },
     { name: "Postgres", icon: Postgresql, group: "Backend & data" },
     { name: "MongoDB", icon: MongoDB, group: "Backend & data" },
+    { name: "Redis", icon: Redis, group: "Backend & data" },
     { name: "n8n", icon: WorkflowIcon, group: "Backend & data" },
     { name: "Stripe", icon: Stripe, group: "Cloud, payments & CMS" },
     { name: "Razorpay", icon: CreditCardIcon, group: "Cloud, payments & CMS" },
     { name: "Payload CMS", icon: PayloadCMS, group: "Cloud, payments & CMS" },
     { name: "Prismic CMS", icon: PrismicIO, group: "Cloud, payments & CMS" },
+    { name: "Sanity", icon: FilePenLineIcon, group: "Cloud, payments & CMS" },
+    { name: "HubSpot", icon: ContactIcon, group: "Cloud, payments & CMS" },
+    { name: "GoHighLevel", icon: MegaphoneIcon, group: "Cloud, payments & CMS" },
     { name: "Docker", icon: Docker, group: "Cloud, payments & CMS" },
+    { name: "Kubernetes", icon: Kubernetes, group: "Cloud, payments & CMS" },
     { name: "AWS", icon: AWS, group: "Cloud, payments & CMS" },
     { name: "Azure", icon: Azure, group: "Cloud, payments & CMS" },
     { name: "Google Cloud", icon: GoogleCloud, group: "Cloud, payments & CMS" },
@@ -454,7 +467,88 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
       degree: "Bachelor's Degree of Computer Science Engineering (CSE)",
       logoUrl: "/mit.webp",
       start: "2018",
-      end: "2024",
+      end: "2022",
+    },
+  ],
+  // Copied from Ajay's LinkedIn licenses & certifications (Dec 2026). `expired` is shown on the page.
+  certifications: [
+    {
+      name: "Sanity Certified Content Operator",
+      issuer: "Sanity",
+      date: "Aug 2025",
+      // No link: the credential page on sanity.io returned 404 in Dec 2026.
+    },
+    {
+      name: "HubSpot CMS for Developers",
+      issuer: "HubSpot Academy",
+      date: "May 2023",
+      expired: "Jun 2024",
+      href: "https://app-eu1.hubspot.com/academy/achievements/gchkvvyy/en/1/ajay-kumar/hubspot-cms-for-developers",
+    },
+    {
+      name: "JavaScript (Intermediate)",
+      issuer: "HackerRank",
+      date: "Dec 2022",
+      href: "https://www.hackerrank.com/certificates/d7b67ff3f0de",
+    },
+    {
+      name: "JavaScript (Basic)",
+      issuer: "HackerRank",
+      date: "Dec 2022",
+      href: "https://www.hackerrank.com/certificates/62fe3fd4ce4e",
+    },
+  ],
+  // LinkedIn Learning certificates of completion, shown in a collapsed list.
+  courses: [
+    {
+      name: "Learning ECMAScript 6+ (ES6+)",
+      date: "Sep 2022",
+      href: "https://www.linkedin.com/learning/certificates/7bb332d70fe6b27506142d7decf1803bd09453245a5f538de95978342117f67b/",
+    },
+    {
+      name: "JavaScript: Async",
+      date: "Aug 2022",
+      href: "https://www.linkedin.com/learning/certificates/7476e68737525e1940cf2d88f55f899da27b5dbcf0456bebdd2a98fa4a618915/",
+    },
+    {
+      name: "JavaScript on the Go: Async",
+      date: "Aug 2022",
+      href: "https://www.linkedin.com/learning/certificates/9f5872e822ab400562482acb687ca552400d2e7ab2b92c08cd35a23af9978ada/",
+    },
+    {
+      name: "JavaScript: Client-Side Data Storage",
+      date: "Aug 2022",
+      href: "https://www.linkedin.com/learning/certificates/b6baa09a9cbc16e48dc001ef700634f21abc89796e1adcbe3baa19bfa28dccce/",
+    },
+    {
+      name: "JavaScript: Closures",
+      date: "Jun 2022",
+      href: "https://www.linkedin.com/learning/certificates/8445ac72b2c5235ed385f6b13f7917affc864b4840189e1c82e65bd20bc2a73a/",
+    },
+    {
+      name: "Git Essential Training: The Basics",
+      date: "Aug 2022",
+      href: "https://www.linkedin.com/learning/certificates/14410f60be0a7abd5a55d672c4f2819e08050af26d49735b4e2287ccc3c75fca/",
+    },
+    {
+      name: "Learning Git and GitHub",
+      date: "Aug 2022",
+      href: "https://www.linkedin.com/learning/certificates/6c788148bda64133495a30df7e712568e875be6d80ef516ad3505fe92b0106c7/",
+    },
+    {
+      name: "Learning GitHub",
+      date: "Aug 2022",
+      href: "https://www.linkedin.com/learning/certificates/5a2e9fa4525ebb65b93300fe3e056167c13f5b6f8ef78bca0a29722a163c9553/",
+    },
+    {
+      name: "Nano Tips for Developing Magnetic Charisma with Shadé Zahrai",
+      date: "Aug 2022",
+      href: "https://www.linkedin.com/learning/certificates/357f63f0c85f1aef0e8226f99ff9f4f260d8a5c92f211ebbb00b6465808e69e2/",
+    },
+    {
+      name: "Embracing Unexpected Change",
+      date: "Jul 2022",
+      href: "https://www.linkedin.com/learning/certificates/19c2747495568c4fb1cfe584f88421cef70860c4bd41db823ebed52c82277091/",
     },
   ],
   // Filter buttons above the projects, in this order. Each project lists one or more ids in `categories`.
@@ -630,6 +724,71 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
           icon: <Icons.globe className="size-3" />,
         },
       ],
+    },
+    {
+      title: "Brahma Muhurta",
+      categories: ["website"],
+      image: "/projects/brahma-muhurta.webp",
+      href: "https://brahmamuhurta.ajaydevelops.in",
+      dates: "Dec 2026",
+      active: true,
+      outcome: "Scores 100 in all four Lighthouse categories: performance, accessibility, best practices and SEO.",
+      description:
+        "A calm, scroll-driven site that works out your Brahma Muhurta, the 48-minute window before dawn that yogic tradition sets aside for meditation. It finds the exact time for your location, counts down to it and adds a calendar reminder, while the sky moves from first light to night as you scroll. The result stays on your device, and motion switches off for visitors who prefer it.",
+      technologies: ["Astro", "JavaScript", "GSAP", "Vercel"],
+      links: [
+        {
+          type: "Website",
+          href: "https://brahmamuhurta.ajaydevelops.in",
+          icon: <Icons.globe className="size-3" />,
+        },
+        {
+          type: "Source",
+          href: "https://github.com/ajay-develops/brahmamuhurta",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+    },
+    {
+      title: "Chintu",
+      categories: ["web-app"],
+      image: "/projects/chintu.webp",
+      href: "https://chintu.ajaydevelops.in",
+      dates: "Sep 2026 - Present",
+      active: true,
+      outcome: "Friends control the room's smart bulb from an invite link, with no app to download.",
+      description:
+        "IoT web app that turns a Wipro (Tuya) smart bulb into a group chat. People type a command, hold to talk in English or Hindi, or tap a colour, and every change appears in one shared chat with a name and time. Common commands still work when the AI model is down, changes can be scheduled, and it installs to the home screen like an app.",
+      technologies: [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Tuya Cloud API",
+        "Web Speech API",
+        "Clerk",
+        "Upstash Redis",
+        "PWA",
+        "Vercel",
+      ],
+      links: [
+        {
+          type: "Website",
+          href: "https://chintu.ajaydevelops.in",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+    },
+    {
+      // No link: n8n.ajaydevelops.in was offline in Dec 2026.
+      title: "Self-hosted n8n on AWS",
+      categories: ["automation"],
+      dates: "Aug 2026",
+      active: false,
+      outcome: "A private automation platform with no monthly SaaS fee.",
+      description:
+        "Deployed the n8n workflow platform to a Kubernetes cluster on AWS EKS, with Postgres as its database. An nginx ingress controller inside the cluster handles HTTPS with Let's Encrypt certificates that renew automatically.",
+      technologies: ["n8n", "AWS EKS", "Kubernetes", "Postgres", "nginx", "Let's Encrypt"],
+      links: [],
     },
     {
       title: "Mohali Estates",
@@ -850,7 +1009,7 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
       categories: ["automation", "extension"],
       image: "/projects/whatsapp-crm.webp",
       href: "https://github.com/ajay-develops/whatsapp-bot.git",
-      dates: "July 2024 - August 2024",
+      dates: "July 2023 - August 2023",
       active: false,
       description:
         "Architected and launched an open-source WhatsApp automation ecosystem engineered to seamlessly bridge CRM platforms with real-time messaging. Developed a high-volume Express.js backend utilizing the Baileys library for automated customer workflows, paired with a React.js Chrome extension for rapid, secure device authentication and client onboarding.",
@@ -899,6 +1058,43 @@ Connects customers with local tailors on web, iOS and Android, from booking to d
           href: "https://app.scale-analytics.com",
           icon: <Icons.globe className="size-3" />,
         },
+      ],
+    },
+  ],
+  openSource: [
+    {
+      name: "Sanity Export",
+      description:
+        "Command-line tool that clones a public Sanity dataset, images and files included, into your own project without an API token for the source.",
+      command: "npx sanity-export",
+      icon: FilePenLineIcon,
+      links: [
+        { label: "npm", href: "https://www.npmjs.com/package/sanity-export" },
+        {
+          label: "GitHub",
+          href: "https://github.com/ajay-develops/export-import-sanity-public-dataset-without-source-project-api-token",
+        },
+      ],
+    },
+    {
+      name: "Prismic Repository Cloner",
+      description:
+        "Next.js tool that copies a Prismic repository to another one: images, documents and the links between them, with retries when the API limits requests.",
+      icon: LayoutTemplateIcon,
+      links: [
+        { label: "GitHub", href: "https://github.com/ajay-develops/prismic-repository-cloner" },
+        { label: "Video", href: "https://www.youtube.com/watch?v=MXtQtTnjM6I" },
+      ],
+    },
+    {
+      name: "copy-env-keys-to-env-example",
+      description:
+        "Keeps .env.example in step with your .env files. It copies the keys but never the values, and has no dependencies.",
+      command: "npx copy-env-keys-to-env-example",
+      icon: KeyRoundIcon,
+      links: [
+        { label: "npm", href: "https://www.npmjs.com/package/copy-env-keys-to-env-example" },
+        { label: "GitHub", href: "https://github.com/ajay-develops/copy-env-keys-to-env-example" },
       ],
     },
   ],

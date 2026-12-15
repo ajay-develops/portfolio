@@ -78,7 +78,7 @@ export function ProjectList() {
               description={project.description}
               dates={project.dates}
               tags={project.technologies}
-              image={project.image}
+              image={"image" in project ? project.image : undefined}
               links={project.links}
               outcome={"outcome" in project ? project.outcome : undefined}
               caseStudy={"caseStudy" in project ? project.caseStudy : undefined}
