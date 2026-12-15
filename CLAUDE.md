@@ -20,7 +20,7 @@ Personal portfolio of Ajay Kumar, live at https://ajaydevelops.in (deployed on V
 - Project entries have different shapes, so components read optional fields with `"field" in project` checks (e.g. `caseStudy`, `outcome`, `image`, `video`).
 - `testimonials` must contain only real, verifiable client quotes; `TestimonialsSection` renders nothing while it's empty.
 
-**Home page** (`src/app/page.tsx`) is a stack of sections built from `src/components/section/*` (many wrapped in `BlurFade` animations, except the hero, which must be visible before JavaScript loads). `AccordionContent` keeps closed content in the HTML so crawlers can read it. `CtaButtons`/`AvailabilityBadge` (`src/components/cta-buttons.tsx`) are client components that send `cta_click` events to Vercel Analytics.
+**Home page** (`src/app/page.tsx`) is a stack of sections built from `src/components/section/*` (many wrapped in `BlurFade` animations, except the hero, which must be visible before JavaScript loads). `AccordionContent` keeps closed content in the HTML so crawlers can read it. `CtaButtons`/`AvailabilityBadge` (`src/components/cta-buttons.tsx`) are client components that send `cta_click` events to Vercel Analytics and Google Analytics. Google Analytics (`DATA.gaMeasurementId`) loads from the root layout only when `VERCEL_ENV` is `production`.
 
 **MDX content** is compiled at build time by content-collections (`content-collections.ts`, a zod schema per collection, `remarkGfm` + `src/lib/remark-code-meta.ts`):
 - `posts` ← `content/blog/*.mdx`, served at `/blog` and `/blog/[slug]`. `draft: true` posts are excluded everywhere through `getPublishedPosts()`, and the navbar hides the Blog link until at least one post is published.

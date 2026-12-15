@@ -1,5 +1,6 @@
 "use client";
 
+import { sendGAEvent } from "@next/third-parties/google";
 import { track } from "@vercel/analytics";
 import { CalendarIcon, MessageCircleIcon } from "lucide-react";
 import { DATA } from "@/data/resume";
@@ -8,9 +9,17 @@ import { cn } from "@/lib/utils";
 const base =
   "inline-flex h-10 items-center justify-center gap-2 rounded-md px-5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 
+function trackCtaClick(action: "book_call" | "whatsapp", location: string) {
+  track("cta_click", { action, location });
+  // Google Analytics is only loaded on the live site (see the root layout).
+  if ("dataLayer" in window) {
+    sendGAEvent("event", "cta_click", { action, location });
+  }
+}
+
 /**
  * Primary hire-me actions, reused in the hero and the contact section.
- * Clicks are recorded in Vercel Analytics as `cta_click` with where they happened.
+ * Clicks are recorded in Vercel Analytics and Google Analytics as `cta_click` with where they happened.
  */
 export function CtaButtons({
   location,
@@ -29,7 +38,7 @@ export function CtaButtons({
         href={bookingUrl}
         target="_blank"
         rel="noopener noreferrer"
-        onClick={() => track("cta_click", { action: "book_call", location })}
+        onClick={() => trackCtaClick("book_call", location)}
         className={cn(base, "bg-primary text-primary-foreground hover:bg-primary/90 shadow")}
       >
         <CalendarIcon className="size-4" aria-hidden />
@@ -39,7 +48,7 @@ export function CtaButtons({
         href={DATA.cta.whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        onClick={() => track("cta_click", { action: "whatsapp", location })}
+        onClick={() => trackCtaClick("whatsapp", location)}
         className={cn(base, "border border-border bg-background hover:bg-accent")}
       >
         <MessageCircleIcon className="size-4" aria-hidden />

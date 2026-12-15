@@ -8,10 +8,13 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
 
 const siteTitle = DATA.seoTitle;
 const currentJob = DATA.work[0];
+// Only the live site reports to Google Analytics, not local or preview builds.
+const isLiveSite = process.env.VERCEL_ENV === "production";
 
 // Structured data so search engines understand who this is and what's offered.
 const jsonLd = JSON.stringify({
@@ -166,6 +169,7 @@ export default function RootLayout({
               dangerouslySetInnerHTML={{ __html: jsonLd }}
             />
             <Analytics />
+            {isLiveSite && <GoogleAnalytics gaId={DATA.gaMeasurementId} />}
           </TooltipProvider>
         </ThemeProvider>
       </body>

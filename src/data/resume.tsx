@@ -61,6 +61,8 @@ export const DATA = {
   /** Brand name, matching the domain. */
   brand: "Ajay Develops",
   url: "https://ajaydevelops.in",
+  /** Google Analytics 4 measurement ID (public, it appears in the page source). */
+  gaMeasurementId: "G-PBR7MJBEDY",
   role: "Senior Software Engineer",
   /** Browser tab, search result and link preview title: the role, plus what clients search for. */
   seoTitle: "Ajay Kumar — Senior Software Engineer, Web & Mobile Apps",
