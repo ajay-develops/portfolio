@@ -234,3 +234,9 @@
   }
 
 }
+/* Theme switch: a slow, soft crossfade between the old and new theme (see ModeToggle). */
+html[data-theme-transition]::view-transition-old(root),
+html[data-theme-transition]::view-transition-new(root) {
+  animation-duration: 550ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}

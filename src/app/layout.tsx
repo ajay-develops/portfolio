@@ -1,5 +1,6 @@
 import { CookieConsent } from "@/components/cookie-consent";
 import Navbar from "@/components/navbar";
+import { PageTransition } from "@/components/page-transition";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
@@ -173,6 +174,7 @@ export default function RootLayout({
                 {isLiveSite && <CookieConsent />}
               </footer>
             </div>
+            <PageTransition />
             <Navbar />
             <script
               type="application/ld+json"

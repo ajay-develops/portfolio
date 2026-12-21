@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Dock, DockIcon } from "@/components/magicui/dock";
 import { ModeToggle } from "@/components/mode-toggle";
 import { Separator } from "@/components/ui/separator";
@@ -32,7 +33,8 @@ export default function Navbar() {
           return (
             <Tooltip key={item.href}>
               <TooltipTrigger asChild>
-                <a
+                {/* Site pages use client-side navigation, so the page transition plays. */}
+                <Link
                   href={item.href}
                   aria-label={item.label}
                   target={isExternal ? "_blank" : undefined}
@@ -41,7 +43,7 @@ export default function Navbar() {
                   <DockIcon className={dockIconClass}>
                     <item.icon className="size-full rounded-sm overflow-hidden object-contain" />
                   </DockIcon>
-                </a>
+                </Link>
               </TooltipTrigger>
               <TooltipContent
                 side="top"
