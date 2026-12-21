@@ -237,7 +237,10 @@ export function PageTransition() {
       const engine = engineRef.current;
       if (engine.phase === "reveal") return;
       event.preventDefault();
-      engine.cover(() => router.push(url.pathname + url.search + url.hash));
+      const href = url.pathname + url.search + url.hash;
+      // Start loading the new page now, so it loads while the cover plays.
+      router.prefetch(href);
+      engine.cover(() => router.push(href));
     };
     // Capture phase, so this runs before next/link handles the click.
     document.addEventListener("click", onClick, true);
