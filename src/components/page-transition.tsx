@@ -1,7 +1,7 @@
 "use client";
 
-import { usePathname } from "next/navigation";
-import { useLayoutEffect, useRef } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useLayoutEffect, useRef } from "react";
 
 /**
  * The grid, as in Magic UI's Flickering Grid demo: 4px squares, 6px apart,
@@ -13,14 +13,27 @@ const COLOR = "107, 114, 128";
 const MAX_OPACITY = 0.5;
 /** Chance per second that a square picks a new strength. */
 const FLICKER_CHANCE = 6;
-
-/** Timings in ms. The background holds, then fades to show the new page. */
-const HOLD = 120;
-const BACKGROUND_FADE = 300;
-/** Each square flickers out at a random time in this window, top rows first. */
-const SQUARES_FROM = 220;
-const SQUARES_TO = 700;
+/** How long one square takes to appear or disappear, in ms. */
 const SQUARE_FADE = 80;
+
+/** First half, over the current page: squares flicker in, then the background fills in behind them. */
+const COVER_SQUARES_TO = 220;
+const COVER_BACKGROUND_FROM = 100;
+const COVER_BACKGROUND_FADE = 220;
+const COVER_DONE = Math.max(
+  COVER_SQUARES_TO + SQUARE_FADE,
+  COVER_BACKGROUND_FROM + COVER_BACKGROUND_FADE,
+);
+
+/** Second half, over the new page: the background fades, then the squares flicker out, top rows first. */
+const REVEAL_HOLD = 60;
+const REVEAL_BACKGROUND_FADE = 300;
+const REVEAL_SQUARES_FROM = 160;
+const REVEAL_SQUARES_TO = 640;
+const REVEAL_DONE = REVEAL_SQUARES_TO + SQUARE_FADE;
+
+/** If the new page still hasn't shown after this long, uncover anyway. */
+const MAX_COVERED = 4000;
 
 /** Turns any CSS color (including oklch) into "r, g, b". */
 function toRgb(color: string) {
@@ -36,104 +49,213 @@ function toRgb(color: string) {
 
 const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
+const prefersReducedMotion = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/**
- * On every page change, fills the screen with a flickering grid of squares,
- * fades the background so the new page shows through, then lets the squares
- * flicker out one by one.
- */
-export function PageTransition() {
-  const pathname = usePathname();
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const previousPath = useRef(pathname);
+type Phase = "idle" | "cover" | "covered" | "reveal";
 
-  // A layout effect, so the cover is drawn before the new page is first painted.
-  useLayoutEffect(() => {
-    if (previousPath.current === pathname) return;
-    previousPath.current = pathname;
+/** Draws the flickering grid on a full-screen canvas and runs the two halves of the transition. */
+class GridTransition {
+  phase: Phase = "idle";
 
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  private canvas: HTMLCanvasElement;
+  private ctx: CanvasRenderingContext2D | null;
+  private raf = 0;
+  private timer = 0;
+  private start: number | null = null;
+  private last = 0;
+  private onCovered: (() => void) | null = null;
 
+  private width = 0;
+  private height = 0;
+  private cols = 0;
+  private rows = 0;
+  private background = "0, 0, 0";
+  private strength = new Float32Array(0);
+  private coverAt = new Float32Array(0);
+  private revealAt = new Float32Array(0);
+
+  constructor(canvas: HTMLCanvasElement) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext("2d");
+  }
+
+  /** Covers the current page, then calls `onCovered` (which navigates). */
+  cover(onCovered: () => void) {
+    this.onCovered = onCovered;
+    if (this.phase === "cover" || this.phase === "covered") return;
+    this.setup();
+    this.phase = "cover";
+    this.restart(COVER_DONE + 400, () => this.finishCover());
+  }
+
+  /** Uncovers the new page. Starts fully covered if nothing was covering yet. */
+  reveal() {
+    if (this.phase === "idle") this.setup();
+    this.onCovered = null;
+    this.phase = "reveal";
+    this.draw(0, 0);
+    this.restart(REVEAL_DONE + 600, () => this.stop());
+  }
+
+  stop() {
+    cancelAnimationFrame(this.raf);
+    window.clearTimeout(this.timer);
+    this.phase = "idle";
+    this.onCovered = null;
+    this.canvas.style.display = "none";
+  }
+
+  private setup() {
     const width = window.innerWidth;
     const height = window.innerHeight;
     const dpr = window.devicePixelRatio || 1;
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
-    canvas.style.display = "block";
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    this.canvas.width = width * dpr;
+    this.canvas.height = height * dpr;
+    this.canvas.style.display = "block";
+    this.ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const background = toRgb(getComputedStyle(document.body).backgroundColor);
+    this.width = width;
+    this.height = height;
+    this.background = toRgb(getComputedStyle(document.body).backgroundColor);
 
     const pitch = SQUARE + GAP;
-    const cols = Math.ceil(width / pitch);
-    const rows = Math.ceil(height / pitch);
-    const strength = new Float32Array(cols * rows);
-    const ends = new Float32Array(cols * rows);
-    for (let row = 0; row < rows; row++) {
-      for (let col = 0; col < cols; col++) {
-        const i = row * cols + col;
-        strength[i] = Math.random() * MAX_OPACITY;
-        const order = 0.35 * (row / rows) + 0.65 * Math.random();
-        ends[i] = SQUARES_FROM + order * (SQUARES_TO - SQUARES_FROM);
+    this.cols = Math.ceil(width / pitch);
+    this.rows = Math.ceil(height / pitch);
+    const count = this.cols * this.rows;
+    this.strength = new Float32Array(count);
+    this.coverAt = new Float32Array(count);
+    this.revealAt = new Float32Array(count);
+    for (let row = 0; row < this.rows; row++) {
+      for (let col = 0; col < this.cols; col++) {
+        const i = row * this.cols + col;
+        this.strength[i] = Math.random() * MAX_OPACITY;
+        this.coverAt[i] = Math.random() * COVER_SQUARES_TO;
+        const order = 0.35 * (row / this.rows) + 0.65 * Math.random();
+        this.revealAt[i] = REVEAL_SQUARES_FROM + order * (REVEAL_SQUARES_TO - REVEAL_SQUARES_FROM);
       }
     }
+  }
 
-    let raf = 0;
-    let firstTime: number | null = null;
-    let lastTime = 0;
+  /** Restarts the clock and the frame loop, with a timer in case frames stop (hidden tabs pause them). */
+  private restart(fallbackAfter: number, fallback: () => void) {
+    cancelAnimationFrame(this.raf);
+    window.clearTimeout(this.timer);
+    this.start = null;
+    this.last = 0;
+    this.raf = requestAnimationFrame(this.frame);
+    this.timer = window.setTimeout(fallback, fallbackAfter);
+  }
 
-    const draw = (elapsed: number, seconds: number) => {
-      ctx.clearRect(0, 0, width, height);
+  private finishCover() {
+    if (this.phase !== "cover" && this.phase !== "covered") return;
+    this.phase = "covered";
+    window.clearTimeout(this.timer);
+    this.timer = window.setTimeout(() => this.reveal(), MAX_COVERED);
+    const onCovered = this.onCovered;
+    this.onCovered = null;
+    onCovered?.();
+  }
 
-      const backgroundAlpha = 1 - easeInOut(clamp01((elapsed - HOLD) / BACKGROUND_FADE));
-      if (backgroundAlpha > 0) {
-        ctx.fillStyle = `rgba(${background}, ${backgroundAlpha})`;
-        ctx.fillRect(0, 0, width, height);
-      }
+  private frame = (time: number) => {
+    this.start ??= time;
+    const elapsed = time - this.start;
+    const seconds = this.last ? Math.min(0.1, (time - this.last) / 1000) : 0;
+    this.last = time;
+    if (!this.draw(elapsed, seconds)) {
+      this.stop();
+      return;
+    }
+    this.raf = requestAnimationFrame(this.frame);
+    if (this.phase === "cover" && elapsed >= COVER_DONE) this.finishCover();
+  };
 
-      let remaining = 0;
-      for (let row = 0; row < rows; row++) {
-        for (let col = 0; col < cols; col++) {
-          const i = row * cols + col;
-          const fade = 1 - clamp01((elapsed - ends[i]) / SQUARE_FADE);
-          if (fade <= 0) continue;
-          remaining++;
-          if (Math.random() < FLICKER_CHANCE * seconds) {
-            strength[i] = Math.random() * MAX_OPACITY;
-          }
-          ctx.fillStyle = `rgba(${COLOR}, ${strength[i] * fade})`;
-          ctx.fillRect(col * pitch, row * pitch, SQUARE, SQUARE);
+  /** Draws one frame `elapsed` ms into the current phase. Returns false once the reveal is over. */
+  private draw(elapsed: number, seconds: number) {
+    const { ctx, phase } = this;
+    if (!ctx) return false;
+    ctx.clearRect(0, 0, this.width, this.height);
+
+    let backgroundAlpha = 1;
+    if (phase === "cover") {
+      backgroundAlpha = easeInOut(clamp01((elapsed - COVER_BACKGROUND_FROM) / COVER_BACKGROUND_FADE));
+    } else if (phase === "reveal") {
+      backgroundAlpha = 1 - easeInOut(clamp01((elapsed - REVEAL_HOLD) / REVEAL_BACKGROUND_FADE));
+    }
+    if (backgroundAlpha > 0) {
+      ctx.fillStyle = `rgba(${this.background}, ${backgroundAlpha})`;
+      ctx.fillRect(0, 0, this.width, this.height);
+    }
+
+    const pitch = SQUARE + GAP;
+    let visible = 0;
+    for (let row = 0; row < this.rows; row++) {
+      for (let col = 0; col < this.cols; col++) {
+        const i = row * this.cols + col;
+        let amount = 1;
+        if (phase === "cover") amount = clamp01((elapsed - this.coverAt[i]) / SQUARE_FADE);
+        else if (phase === "reveal") amount = 1 - clamp01((elapsed - this.revealAt[i]) / SQUARE_FADE);
+        if (amount <= 0) continue;
+        visible++;
+        if (Math.random() < FLICKER_CHANCE * seconds) {
+          this.strength[i] = Math.random() * MAX_OPACITY;
         }
+        ctx.fillStyle = `rgba(${COLOR}, ${this.strength[i] * amount})`;
+        ctx.fillRect(col * pitch, row * pitch, SQUARE, SQUARE);
       }
-      return remaining > 0 || backgroundAlpha > 0;
-    };
+    }
+    return phase !== "reveal" || visible > 0 || backgroundAlpha > 0;
+  }
+}
 
-    const step = (time: number) => {
-      firstTime ??= time;
-      const seconds = lastTime ? (time - lastTime) / 1000 : 0;
-      lastTime = time;
-      if (draw(time - firstTime, seconds)) {
-        raf = requestAnimationFrame(step);
-      } else {
-        canvas.style.display = "none";
-      }
-    };
+/**
+ * Page transition based on Magic UI's Flickering Grid. Clicking a link to
+ * another page covers the current page with the flickering grid, navigates
+ * while covered, then fades the grid away to show the new page. Back and
+ * forward, which can't be delayed, play the second half only.
+ */
+export function PageTransition() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const engineRef = useRef<GridTransition | null>(null);
+  const previousPath = useRef(pathname);
 
-    draw(0, 0);
-    raf = requestAnimationFrame(step);
-    // Background tabs pause animation frames; never leave the page covered.
-    const fallback = window.setTimeout(() => {
-      cancelAnimationFrame(raf);
-      canvas.style.display = "none";
-    }, SQUARES_TO + SQUARE_FADE + 600);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.clearTimeout(fallback);
-      canvas.style.display = "none";
+  // First half: hold back clicks on links to other pages until the grid covers this one.
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const anchor = event.target instanceof Element ? event.target.closest("a[href]") : null;
+      if (!(anchor instanceof HTMLAnchorElement)) return;
+      if ((anchor.target && anchor.target !== "_self") || anchor.hasAttribute("download")) return;
+      const url = new URL(anchor.href);
+      if (url.origin !== window.location.origin || url.pathname === window.location.pathname) return;
+      if (document.hidden || prefersReducedMotion() || !canvasRef.current) return;
+
+      engineRef.current ??= new GridTransition(canvasRef.current);
+      const engine = engineRef.current;
+      if (engine.phase === "reveal") return;
+      event.preventDefault();
+      engine.cover(() => router.push(url.pathname + url.search + url.hash));
     };
+    // Capture phase, so this runs before next/link handles the click.
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, [router]);
+
+  useEffect(() => () => engineRef.current?.stop(), []);
+
+  // Second half. A layout effect, so the new page is never painted uncovered.
+  useLayoutEffect(() => {
+    if (previousPath.current === pathname) return;
+    previousPath.current = pathname;
+    if (prefersReducedMotion() || !canvasRef.current) {
+      engineRef.current?.stop();
+      return;
+    }
+    engineRef.current ??= new GridTransition(canvasRef.current);
+    engineRef.current.reveal();
   }, [pathname]);
 
   return (
