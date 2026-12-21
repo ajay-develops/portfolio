@@ -2,6 +2,7 @@
 
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { useRef, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { DATA } from "@/data/resume";
 
@@ -80,16 +81,14 @@ export function CookieConsent() {
 
   return (
     <>
-      <footer className="mt-16 flex justify-center">
-        <button
-          ref={settingsButton}
-          type="button"
-          onClick={() => setReopened(true)}
-          className="cursor-pointer rounded-sm text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-        >
-          Cookie settings
-        </button>
-      </footer>
+      <button
+        ref={settingsButton}
+        type="button"
+        onClick={() => setReopened(true)}
+        className="cursor-pointer rounded-sm text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+      >
+        Cookie settings
+      </button>
 
       {(choice === null || reopened) && (
         <section
@@ -103,7 +102,13 @@ export function CookieConsent() {
         >
           <p className="flex-1 text-sm leading-relaxed text-muted-foreground">
             May I use Google Analytics cookies to see how people find and use
-            this site? They stay off unless you accept.
+            this site? They stay off unless you accept.{" "}
+            <Link
+              href="/privacy"
+              className="underline underline-offset-4 hover:text-foreground"
+            >
+              Privacy policy
+            </Link>
           </p>
           <div className="flex gap-2">
             <Button

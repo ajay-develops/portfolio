@@ -6,6 +6,7 @@ import { DATA } from "@/data/resume";
 import { ogDefaults } from "@/lib/og-metadata";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
@@ -162,7 +163,15 @@ export default function RootLayout({
             </div>
             <div className="relative z-10 max-w-2xl mx-auto py-12 pb-24 sm:py-24 px-6">
               {children}
-              {isLiveSite && <CookieConsent />}
+              <footer className="mt-16 flex justify-center gap-4 text-xs text-muted-foreground">
+                <Link
+                  href="/privacy"
+                  className="rounded-sm underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                >
+                  Privacy
+                </Link>
+                {isLiveSite && <CookieConsent />}
+              </footer>
             </div>
             <Navbar />
             <script

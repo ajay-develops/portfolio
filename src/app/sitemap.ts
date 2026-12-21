@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: study.publishedAt,
       priority: 0.8,
     })),
+    { url: `${DATA.url}/privacy`, changeFrequency: "yearly", priority: 0.2 },
     ...(posts.length > 0
       ? [{ url: `${DATA.url}/blog`, changeFrequency: "weekly" as const, priority: 0.6 }]
       : []),
