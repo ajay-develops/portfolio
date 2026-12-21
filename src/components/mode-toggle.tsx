@@ -66,9 +66,9 @@ export function ModeToggle({ className }: { className?: string }) {
       className={cn(className)}
       onClick={toggle}
     >
-      {/* Shows the current theme; CSS picks the icon so it's right before JavaScript loads. */}
-      <SunIcon className="h-full w-full dark:hidden" />
-      <MoonIcon className="hidden h-full w-full dark:block" />
+      {/* Shows the theme a click switches to; CSS picks the icon so it's right before JavaScript loads. */}
+      <MoonIcon className="h-full w-full dark:hidden" />
+      <SunIcon className="hidden h-full w-full dark:block" />
     </Button>
   );
 }

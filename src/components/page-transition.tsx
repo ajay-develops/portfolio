@@ -14,22 +14,22 @@ const MAX_OPACITY = 0.5;
 /** Chance per second that a square picks a new strength. */
 const FLICKER_CHANCE = 6;
 /** How long one square takes to appear or disappear, in ms. */
-const SQUARE_FADE = 80;
+const SQUARE_FADE = 60;
 
 /** First half, over the current page: squares flicker in, then the background fills in behind them. */
-const COVER_SQUARES_TO = 220;
-const COVER_BACKGROUND_FROM = 100;
-const COVER_BACKGROUND_FADE = 220;
+const COVER_SQUARES_TO = 150;
+const COVER_BACKGROUND_FROM = 60;
+const COVER_BACKGROUND_FADE = 150;
 const COVER_DONE = Math.max(
   COVER_SQUARES_TO + SQUARE_FADE,
   COVER_BACKGROUND_FROM + COVER_BACKGROUND_FADE,
 );
 
 /** Second half, over the new page: the background fades, then the squares flicker out, top rows first. */
-const REVEAL_HOLD = 60;
-const REVEAL_BACKGROUND_FADE = 300;
-const REVEAL_SQUARES_FROM = 160;
-const REVEAL_SQUARES_TO = 640;
+const REVEAL_HOLD = 40;
+const REVEAL_BACKGROUND_FADE = 200;
+const REVEAL_SQUARES_FROM = 100;
+const REVEAL_SQUARES_TO = 420;
 const REVEAL_DONE = REVEAL_SQUARES_TO + SQUARE_FADE;
 
 /** If the new page still hasn't shown after this long, uncover anyway. */
