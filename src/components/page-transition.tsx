@@ -3,14 +3,24 @@
 import { usePathname } from "next/navigation";
 import { useLayoutEffect, useRef } from "react";
 
-/** Size of each block that dissolves away, in CSS pixels. */
-const BLOCK = 24;
-/** Dot grid drawn on the cover, matching the header: 2px squares, 2px apart. */
-const DOT = 2;
-const DOT_GAP = 2;
-/** How long a single block takes to fade, and the spread of start times, in ms. */
-const BLOCK_FADE = 180;
-const SPREAD = 420;
+/**
+ * The grid, as in Magic UI's Flickering Grid demo: 4px squares, 6px apart,
+ * grey, each at a random strength that keeps changing.
+ */
+const SQUARE = 4;
+const GAP = 6;
+const COLOR = "107, 114, 128";
+const MAX_OPACITY = 0.5;
+/** Chance per second that a square picks a new strength. */
+const FLICKER_CHANCE = 6;
+
+/** Timings in ms. The background holds, then fades to show the new page. */
+const HOLD = 120;
+const BACKGROUND_FADE = 300;
+/** Each square flickers out at a random time in this window, top rows first. */
+const SQUARES_FROM = 220;
+const SQUARES_TO = 700;
+const SQUARE_FADE = 80;
 
 /** Turns any CSS color (including oklch) into "r, g, b". */
 function toRgb(color: string) {
@@ -24,11 +34,13 @@ function toRgb(color: string) {
   return `${r}, ${g}, ${b}`;
 }
 
-const easeOut = (t: number) => 1 - (1 - t) ** 3;
+const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
 
 /**
- * On every page change, covers the new page with the header's flickering dot
- * grid and dissolves it away block by block, mostly from top to bottom.
+ * On every page change, fills the screen with a flickering grid of squares,
+ * fades the background so the new page shows through, then lets the squares
+ * flicker out one by one.
  */
 export function PageTransition() {
   const pathname = usePathname();
@@ -53,88 +65,70 @@ export function PageTransition() {
     canvas.style.display = "block";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const body = getComputedStyle(document.body);
-    const background = toRgb(body.backgroundColor);
-    const foreground = toRgb(body.color);
+    const background = toRgb(getComputedStyle(document.body).backgroundColor);
 
-    // A tile of dots that flicker, redrawn every few frames like the header.
-    const pitch = DOT + DOT_GAP;
-    const tile = document.createElement("canvas");
-    tile.width = tile.height = BLOCK * 4;
-    const tileCtx = tile.getContext("2d")!;
-    const drawTile = () => {
-      tileCtx.clearRect(0, 0, tile.width, tile.height);
-      for (let x = 0; x < tile.width; x += pitch) {
-        for (let y = 0; y < tile.height; y += pitch) {
-          tileCtx.fillStyle = `rgba(${foreground}, ${Math.random() * 0.3})`;
-          tileCtx.fillRect(x, y, DOT, DOT);
-        }
-      }
-    };
-    // A pattern copies the tile when it's made, so it's remade after each redraw.
-    let dots: CanvasPattern | null = null;
-    const flicker = () => {
-      drawTile();
-      dots = ctx.createPattern(tile, "repeat");
-    };
-    flicker();
-
-    // Each block starts fading at a random time, biased so the top clears first.
-    const cols = Math.ceil(width / BLOCK);
-    const rows = Math.ceil(height / BLOCK);
-    const starts = new Float32Array(cols * rows);
+    const pitch = SQUARE + GAP;
+    const cols = Math.ceil(width / pitch);
+    const rows = Math.ceil(height / pitch);
+    const strength = new Float32Array(cols * rows);
+    const ends = new Float32Array(cols * rows);
     for (let row = 0; row < rows; row++) {
       for (let col = 0; col < cols; col++) {
-        starts[row * cols + col] = (0.55 * (row / rows) + 0.45 * Math.random()) * SPREAD;
+        const i = row * cols + col;
+        strength[i] = Math.random() * MAX_OPACITY;
+        const order = 0.35 * (row / rows) + 0.65 * Math.random();
+        ends[i] = SQUARES_FROM + order * (SQUARES_TO - SQUARES_FROM);
       }
     }
 
-    let frame = 0;
     let raf = 0;
     let firstTime: number | null = null;
+    let lastTime = 0;
 
-    const draw = (elapsed: number) => {
+    const draw = (elapsed: number, seconds: number) => {
       ctx.clearRect(0, 0, width, height);
+
+      const backgroundAlpha = 1 - easeInOut(clamp01((elapsed - HOLD) / BACKGROUND_FADE));
+      if (backgroundAlpha > 0) {
+        ctx.fillStyle = `rgba(${background}, ${backgroundAlpha})`;
+        ctx.fillRect(0, 0, width, height);
+      }
+
       let remaining = 0;
       for (let row = 0; row < rows; row++) {
         for (let col = 0; col < cols; col++) {
-          const progress = (elapsed - starts[row * cols + col]) / BLOCK_FADE;
-          if (progress >= 1) continue;
+          const i = row * cols + col;
+          const fade = 1 - clamp01((elapsed - ends[i]) / SQUARE_FADE);
+          if (fade <= 0) continue;
           remaining++;
-          const alpha = 1 - easeOut(Math.max(0, progress));
-          const x = col * BLOCK;
-          const y = row * BLOCK;
-          ctx.globalAlpha = alpha;
-          ctx.fillStyle = `rgb(${background})`;
-          ctx.fillRect(x, y, BLOCK, BLOCK);
-          if (dots) {
-            ctx.fillStyle = dots;
-            ctx.fillRect(x, y, BLOCK, BLOCK);
+          if (Math.random() < FLICKER_CHANCE * seconds) {
+            strength[i] = Math.random() * MAX_OPACITY;
           }
+          ctx.fillStyle = `rgba(${COLOR}, ${strength[i] * fade})`;
+          ctx.fillRect(col * pitch, row * pitch, SQUARE, SQUARE);
         }
       }
-      ctx.globalAlpha = 1;
-      return remaining;
+      return remaining > 0 || backgroundAlpha > 0;
     };
 
     const step = (time: number) => {
       firstTime ??= time;
-      frame++;
-      if (frame % 3 === 0) flicker();
-      if (draw(time - firstTime) > 0) {
+      const seconds = lastTime ? (time - lastTime) / 1000 : 0;
+      lastTime = time;
+      if (draw(time - firstTime, seconds)) {
         raf = requestAnimationFrame(step);
       } else {
         canvas.style.display = "none";
       }
     };
 
-    draw(0);
+    draw(0, 0);
     raf = requestAnimationFrame(step);
     // Background tabs pause animation frames; never leave the page covered.
     const fallback = window.setTimeout(() => {
       cancelAnimationFrame(raf);
       canvas.style.display = "none";
-    }, SPREAD + BLOCK_FADE + 600);
+    }, SQUARES_TO + SQUARE_FADE + 600);
     return () => {
       cancelAnimationFrame(raf);
       window.clearTimeout(fallback);
