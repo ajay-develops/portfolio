@@ -1,0 +1,78 @@
+# After each production deploy on Vercel, tells search engines which pages changed:
+# - IndexNow (Bing, Yandex, Naver, Seznam, Yep) gets the changed URLs.
+# - Google Search Console is asked to re-read the sitemap. This step runs only once
+#   the repo variables GCP_WORKLOAD_IDENTITY_PROVIDER, GCP_SERVICE_ACCOUNT and
+#   GSC_SITE_URL are set. It signs in with GitHub's OIDC token, so no Google key is
+#   stored anywhere.
+name: Notify search engines
+
+on: deployment_status
+
+permissions:
+  contents: read
+  deployments: read
+  id-token: write
+
+concurrency:
+  group: indexing
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    env:
+      SITE: https://ajaydevelops.in
+      # Public by design: search engines check it against /<key>.txt on the site.
+      INDEXNOW_KEY: dc3a5501d1d1291d7b89fd635c9fbdbe
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: scripts
+
+      - name: Find when the previous successful deploy's commit was made
+        id: since
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          CURRENT: ${{ github.event.deployment.id }}
+        run: |
+          since=""
+          for id in $(gh api "repos/$REPO/deployments?environment=Production&per_page=30" --jq ".[] | select(.id < $CURRENT) | .id"); do
+            state=$(gh api "repos/$REPO/deployments/$id/statuses?per_page=1" --jq '.[0].state // empty')
+            if [ "$state" = "success" ]; then
+              sha=$(gh api "repos/$REPO/deployments/$id" --jq .sha)
+              since=$(gh api "repos/$REPO/commits/$sha" --jq .commit.committer.date)
+              break
+            fi
+          done
+          echo "Previous deploy's commit: ${since:-none, sending every page}"
+          echo "since=$since" >> "$GITHUB_OUTPUT"
+
+      - name: Send changed pages to IndexNow
+        id: changes
+        env:
+          SINCE: ${{ steps.since.outputs.since }}
+        run: node scripts/notify-search-engines.mjs
+
+      - name: Sign in to Google
+        id: google
+        if: steps.changes.outputs.changed != '0' && vars.GCP_WORKLOAD_IDENTITY_PROVIDER != ''
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/webmasters
+
+      - name: Ask Google Search Console to re-read the sitemap
+        if: steps.google.outcome == 'success'
+        env:
+          TOKEN: ${{ steps.google.outputs.access_token }}
+          GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
+        run: |
+          site=$(jq -rn --arg s "$GSC_SITE_URL" '$s|@uri')
+          sitemap=$(jq -rn --arg s "$SITE/sitemap.xml" '$s|@uri')
+          curl -fsS -X PUT -H "Authorization: Bearer $TOKEN" -H "Content-Length: 0" \
+            "https://www.googleapis.com/webmasters/v3/sites/$site/sitemaps/$sitemap"
+          echo "Sitemap resubmitted to Search Console"
