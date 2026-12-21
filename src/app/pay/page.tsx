@@ -46,12 +46,20 @@ export default function PayPage() {
         </a>
       </div>
 
-      <Link
-        href="https://ajaydevelops.in"
-        className="inline-flex w-fit items-center gap-1 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-      >
-        Visit my portfolio <ArrowUpRight className="size-4" aria-hidden="true" />
-      </Link>
+      <div className="flex flex-wrap gap-x-6 gap-y-2">
+        <Link
+          href={DATA.url}
+          className="inline-flex w-fit items-center gap-1 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+        >
+          Visit my portfolio <ArrowUpRight className="size-4" aria-hidden="true" />
+        </Link>
+        <Link
+          href={`${DATA.url}/privacy`}
+          className="inline-flex w-fit items-center gap-1 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+        >
+          Privacy policy <ArrowUpRight className="size-4" aria-hidden="true" />
+        </Link>
+      </div>
     </main>
   );
 }
